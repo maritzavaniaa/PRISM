@@ -381,7 +381,7 @@ Format tiap langkah: **Kebutuhan** (KF/KN), **Tes progres**, **Selesai bila**, *
 - Bila waktu mepet, urutan pemotongan di [skema-evaluasi.md](skema-evaluasi.md) bagian 6: Presidio, lalu repo publik. **Jangan** potong pembagian kalibrasi-uji, baseline, D2, dan pytest.
 
 #### Langkah 14. Dokumentasi dan demo
-[Langkah 14](mvp-t5.md#L1296) · ±45 mnt · kumulatif 100%
+[Langkah 14](mvp-t5.md#L1298) · ±45 mnt · kumulatif 100%
 
 - **Kebutuhan:** [kriteria MVP 1.3](mvp-t5.md#13-kriteria-mvp-selesai), [KN-05](mvp-t5.md#L747).
 - **Tes progres (manual):**
