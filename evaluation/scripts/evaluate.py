@@ -7,7 +7,7 @@ Pustaka standar saja, kecuali python-stdnum (opsional, hanya untuk pembanding NI
 
 Aturan beku (skema-evaluasi.md bagian 3):
 - `--split kalibrasi` dipakai untuk membandingkan ambang dan aturan konteks.
-- `--split uji` dan `--split semua` DITOLAK kecuali git tag `aturan-beku` ada dan `src/` sama persis
+- `--split uji`, `semua`, `eksternal`, dan `eksternal_terpisah` DITOLAK kecuali git tag `v1.0.0` (TAG_BEKU) ada dan `src/` sama persis
   dengan tag itu (tidak ada perubahan, termasuk yang belum di-commit).
 - PRISM hanya dijalankan pada salinan berkas milik split yang diminta, jadi tidak pernah membaca
   berkas split lain.
@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 TINGKAT = ("low", "medium", "high")
 POLA_16 = re.compile(r"(?<!\d)\d{16}(?!\d)", re.ASCII)
-TAG_BEKU = "aturan-beku"
+TAG_BEKU = "v1.0.0"  # tag versi = aturan dibekukan (keputusan pengguna 3 Des. 2026, menggantikan nama `aturan-beku`)
 SPLIT_EKSTERNAL = ("eksternal", "eksternal_terpisah")  # dari convert_eksternal.py
 SPLIT_TERLARANG_SEBELUM_BEKU = ("uji", "semua") + SPLIT_EKSTERNAL
 

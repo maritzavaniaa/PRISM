@@ -248,6 +248,11 @@ def test_periksa_beku_menolak_bila_src_berubah_walau_belum_di_commit(tmp_path, m
     assert "berbeda" in ev.periksa_beku()
 
 
+def test_tag_beku_adalah_versi_v1_0_0():
+    # Keputusan pengguna 3 Des. 2026: tag versi menandai aturan yang dibekukan.
+    assert ev.TAG_BEKU == "v1.0.0"
+
+
 @pytest.mark.parametrize("split", ["uji", "semua", "eksternal", "eksternal_terpisah"])
 def test_split_uji_ditolak_sebelum_beku_dan_prism_tidak_dijalankan(split, monkeypatch, capsys):
     monkeypatch.setattr(ev, "periksa_beku", lambda: "belum beku")

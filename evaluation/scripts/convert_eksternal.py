@@ -1,6 +1,6 @@
 """Ubah keluaran mentah LLM (repo prism-data-uji) menjadi berkas uji dan label (langkah 13).
 
-Pakai (dari akar repo PRISM, HANYA setelah tag `aturan-beku`):
+Pakai (dari akar repo PRISM, HANYA setelah tag beku `v1.0.0`, lihat evaluate.TAG_BEKU):
     PYTHONPATH=src .venv/bin/python evaluation/scripts/convert_eksternal.py --mentah ../prism-data-uji/mentah
 
 Format masukan: prompt v1 (docs/planning/prompt-data-uji-eksternal-v1.md bagian 4).
