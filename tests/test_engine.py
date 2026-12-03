@@ -95,6 +95,16 @@ def test_batas_40_karakter_di_kiri_diuji_di_kedua_sisi():
     assert tingkat(terlalu_jauh + NIK_LOW) == [("nik", LOW)]
 
 
+def test_kata_panjang_yang_terpotong_batas_kiri_tidak_dihitung():
+    # "teknik": batas jendela jatuh tepat sebelum "nik". Potongan "nik" bukan kata utuh (KF-14).
+    assert tingkat("tek" + "nik" + " " * 37 + NIK_LOW) == [("nik", LOW)]
+
+
+def test_kata_panjang_yang_terpotong_batas_kanan_tidak_dihitung():
+    # "nikmat": batas jendela jatuh tepat sesudah "nik".
+    assert tingkat(NIK_LOW + " " * 37 + "nik" + "mat") == [("nik", LOW)]
+
+
 def test_batas_40_karakter_di_kanan_diuji_di_kedua_sisi():
     pas = " " * 37 + "nik"
     terlalu_jauh = " " * 38 + "nik"

@@ -468,6 +468,7 @@ Kelima baris pertama punya bentuk yang sama di mata regex (16 digit). Hanya peni
 | Tingkat | Syarat | Alasan |
 |---|---|---|
 | `high` | Berawalan `+62`, atau berawalan `0` dengan pemisah di antara kelompok digit (`0812-3456-7890`) | Tanda `+` dan pemisah jarang muncul kebetulan |
+| `high` | Berawalan `62` (tanpa `+`) dengan pemisah (`62 812-3456-7890`). Perluasan penyusun di langkah 7, ditulis ke tabel dan disetujui pengguna 3 Des. 2026 | Alasan sama dengan `0` berpemisah |
 | `medium` | Digit polos berawalan `08` atau `62`, panjang sesuai | Peluang kebetulan pada digit acak ±0,9% (`08…`) dan ±0,09% (`62…`) ⚠️ perkiraan |
 | `medium` | Tanpa awalan, berpemisah dengan pola 3-4-4 (`812-3456-7890`) ⚠️ hipotesis | Pola 3-4-4 berawalan `8x` jarang muncul kebetulan. Belum dihitung |
 | `low` | Tanpa awalan, digit polos (`81234567890`). Naik ke `medium` hanya bila ada kata konteks (KF-14) | Terlalu ambigu: angka 11 digit berawalan `8x` bisa berupa ID atau nominal. Pada ambang bawaan **tidak dilaporkan** tanpa kata konteks di baris yang sama (keputusan 24 Nov. 2026, pilihan (a)) |
@@ -678,7 +679,7 @@ Error: Process completed with exit code 2.
 | `findings[]` | Daftar temuan yang dilaporkan |
 | `findings[].rule_id` | `nik`, `hp`, atau `email` |
 | `findings[].level` | `high`, `medium`, atau `low` (`low` hanya bila `--min-level low`) |
-| `findings[].location` | `file`, `line`, `column` |
+| `findings[].location` | `file`, `line`, `column`, `target`. `target` bernilai `content` bila PII ada di isi berkas, atau `name` bila ada di nama berkas atau folder (KF-28, `line` selalu 0). `target` ditambahkan 26 Nov. 2026 dan baru ditulis di tabel ini 3 Des. 2026 |
 | `findings[].match.value` | Nilai yang sudah di-mask |
 | `scan` | Ringkasan: `mode` (`repo`), `files`, `skipped`, `lines`, `lines_prefiltered`, `findings`, `findings_by_rule`, `suppressed_low`, `errors`, `min_level`. `lines_prefiltered` (baris yang lolos prefilter) dan `findings_by_rule` (jumlah per jenis, KF-19) ditambahkan 26 Nov. 2026 di luar contoh awal |
 
@@ -689,13 +690,13 @@ Error: Process completed with exit code 2.
   "schema_version": 1,
   "findings": [
     {"rule_id": "nik", "level": "high",
-     "location": {"file": "app/seed_users.csv", "line": 12, "column": 34},
+     "location": {"file": "app/seed_users.csv", "line": 12, "column": 34, "target": "content"},
      "match": {"value": "************0001"}},
     {"rule_id": "hp", "level": "medium",
-     "location": {"file": "docs/kontak.md", "line": 5, "column": 20},
+     "location": {"file": "docs/kontak.md", "line": 5, "column": 20, "target": "content"},
      "match": {"value": "********7890"}},
     {"rule_id": "email", "level": "medium",
-     "location": {"file": "config/app.yaml", "line": 8, "column": 14},
+     "location": {"file": "config/app.yaml", "line": 8, "column": 14, "target": "content"},
      "match": {"value": "****@gmail.com"}}
   ],
   "scan": {"mode": "repo", "files": 41, "skipped": 7, "lines": 1284, "lines_prefiltered": 96,
@@ -1268,6 +1269,8 @@ Memenuhi: KF-22, KF-23, KF-24.
 **Keputusan kalibrasi (3 Des. 2026, disetujui pengguna; hanya memakai split `kalibrasi`).** (b) Ke-13 ketidaksesuaian tingkat semuanya NIK yang ada kata `nik`/`ktp` atau judul kolom. Kolom `level_diharapkan` berisi tingkat bukti **sebelum** konteks (sama dengan `assess_nik`, dijaga `test_dataset.py`), sedangkan PRISM menaikkan satu tingkat sesuai KF-14. Jadi PRISM benar dan alat ukurnya yang salah. `evaluate.py` sekarang membandingkan dengan `tingkat_harapan_akhir` (naik satu bila ada kata konteks PRISM; `kk` dan `npwp` tidak dihitung). (a) **A2:** angka 16 digit berbulan salah yang disertai kata `nik`/`ktp` dilabeli **positif** (`asal_sampel` `nik_bulan_salah_berkonteks`, `level_diharapkan` tetap `low`), karena penulisnya menyatakan itu NIK. Ini sejalan dengan definisi FN di 1.4 dan dengan prompt data eksternal ("selama niat penulisnya jelas sebuah NIK"). Tanpa kata itu tetap pengecoh `bulan_salah`. Aturan PRISM tidak diubah. Ada 7 label yang berubah (2 kalibrasi, 5 uji internal), dan `make_dataset.py` menghasilkan berkas data yang identik. Total sekarang 595 label: 445 positif, 150 negatif. (c) **C2:** dua HP tanpa awalan yang terlewat ternyata memakai kata `ponsel` dan `contact`, yang belum ada di daftar konteks HP. Ditambahkan `ponsel`, `handphone`, `seluler`, `selular`, `contact` ke `rules.py` (KF-14), dengan tes di `test_engine.py` dan `test_hp.py` (437 tes lulus). Ini **satu-satunya perubahan aturan** sebelum beku. **Kalibrasi ulang** (`evaluation/results/kalibrasi-2026-12-03.md`): `medium` precision, recall, F1 1,000, FPR 0; kesesuaian tingkat 66/66; baseline `\d{16}` precision 0,835 dan FPR 0,812. **Angka ini tidak bermakna sebagai akurasi:** data dibuat dengan aturan yang sama dan aturan baru saja disetel dari data ini. Hasil 2 Des. disimpan sebagai riwayat. **Akibat pada uji internal:** templat D1 banyak memakai kata "ponsel", sehingga perubahan C2 juga menaikkan hasil D1 `uji`. Ini menambah alasan D1 `uji` hanya dilaporkan sebagai "uji internal".
 
 **Alat untuk data eksternal (3 Des. 2026; aturan konversi ditetapkan sebelum data dibaca).** `evaluation/scripts/convert_eksternal.py` (29 tes di `tests/test_convert_eksternal.py`, memakai contoh tiruan dari spesifikasi prompt, bukan isi `mentah/`). Skrip menolak jalan (exit 2) bila tag `aturan-beku` belum ada atau folder `mentah/` punya perubahan yang belum di-commit. Aturannya: satu berkas mentah sama dengan satu batch, dan berkas bernama `fail` dilewati. Isi blok diambil di antara pagar ``` pertama dan terakhir, supaya pagar bersarang di Markdown ikut sebagai isi, dan blok tanpa pagar dikeluarkan. Penanda yang tidak sah diganti `[penanda_rusak]`. Positif yang melanggar aturan keamanan diganti X dan tidak berlabel. Bila positif dan pengecoh sejenis ada di satu baris, label positif dan konfliknya dihitung. Batch yang lebih dari 20 % penandanya dikeluarkan menjadi split `eksternal_terpisah`. Kolom tambahan `kelompok` membedakan `hp_berawalan` dan `hp_tanpa_awalan` dari nilainya. **Keluaran disimpan di repo data, bukan di repo PRISM** (keputusan pengguna 3 Des. 2026), di folder `prism-data-uji/konversi/`: `data/eksternal/<batch>/…`, `ground_truth_eksternal.csv`, dan `ringkasan.json`, yang mencatat commit repo data dan SHA-256 tiap berkas mentah. Dengan begitu NIK palsu tidak masuk repo PRISM dan workflow CI tidak berubah. Folder `konversi/` di-commit pengguna di repo data setelah tag beku. `evaluate.py` menerima split `eksternal` dan `eksternal_terpisah` (keduanya dijaga tag beku, dan wajib memakai `--akar-data <repo data>/konversi`) dan menghitung K1–K6 di setiap laporan. Laporan hasilnya (`evaluation/results/eksternal-….md`, nilai disamarkan) tetap disimpan di repo PRISM.
+
+**Pemeriksaan `src/` terhadap spesifikasi sebelum beku (3 Des. 2026).** KF-01 sampai KF-21, KF-28, KF-29, dan bagian 3.2 dicocokkan dengan kode. Data referensi sesuai: 38 provinsi, 7.285 kecamatan, dan 13 domain email yang sama dengan KF-13. **Satu ketidaksesuaian diperbaiki:** jendela konteks (KF-14) membaca potongan kata panjang di tepi jendela (`teknik` jadi `nik`, `nikmat` jadi `nik`), padahal spesifikasi hanya menghitung kata yang utuh di dalam jendela. `ada_konteks` sekarang mencari kata di seluruh baris beserta posisinya dan hanya menghitung kata yang seluruhnya di dalam jendela. Ditambah 2 tes di `test_engine.py` (476 tes lulus). Kalibrasi diulang dan hasilnya identik, kecuali waktu pindai. HP `62` berpemisah tetap `high` dan sekarang tertulis di tabel KF-12 (keputusan pengguna 3 Des. 2026). Field JSON `location.target` sekarang tertulis di tabel dan contoh 3.2.3. **Selisih yang belum diperbarui (pengguna hanya meminta `location.target`):** contoh log error di 3.2.2 belum memuat "Tidak dilaporkan: N kandidat low.", padahal keluaran nyata memuatnya.
 
 Memenuhi: KF-26, KN-02, KN-03, KN-06. Jadwal rinci: [skema-evaluasi.md](skema-evaluasi.md) bagian 6.
 - **Sebelum menjalankan data uji:** tulis kriteria "hasil kurang" yang memicu perluasan ke banyak bidang.

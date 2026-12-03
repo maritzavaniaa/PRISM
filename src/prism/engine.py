@@ -20,6 +20,7 @@ JARAK_KONTEKS = 40  # karakter di kiri dan kanan kandidat (hipotesis, KF-14)
 # strip, titik, angka, dan tanda baca semuanya menjadi pemisah ("no_hp", "e-mail", "hp2").
 _BATAS_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _KATA = re.compile(r"[a-z]+")
+_KATA_ASLI = re.compile(r"[A-Za-z]+")  # sebelum diubah ke huruf kecil, supaya batas camelCase masih terlihat
 
 
 @dataclass(frozen=True)
@@ -38,17 +39,34 @@ def kata_dalam(teks: str) -> set:
     return set(_KATA.findall(_BATAS_CAMEL.sub(" ", teks).lower()))
 
 
+def kata_berposisi(teks: str):
+    """(kata huruf kecil, awal, akhir) untuk tiap kata di teks. Pemisahnya sama dengan kata_dalam:
+    selain huruf a-z, dan batas huruf kecil ke huruf besar (camelCase)."""
+    for m in _KATA_ASLI.finditer(teks):
+        potongan, mulai = m.group(), m.start()
+        awal = 0
+        for i in range(1, len(potongan)):
+            if potongan[i - 1].islower() and potongan[i].isupper():
+                yield potongan[awal:i].lower(), mulai + awal, mulai + i
+                awal = i
+        yield potongan[awal:].lower(), mulai + awal, mulai + len(potongan)
+
+
 def ada_konteks(teks: str, awal: int, akhir: int, kata_konteks, judul: str | None = None) -> bool:
     """Apakah ada kata konteks di sekitar kandidat teks[awal:akhir] (KF-14)?
 
     Jendela: JARAK_KONTEKS karakter tepat di kiri `awal` dan di kanan `akhir`, di baris yang sama.
-    Sebuah kata hanya dihitung bila seluruhnya berada di dalam jendela. Isi kandidat sendiri
-    tidak ikut dibaca. `judul` (judul kolom CSV) dibaca sebagai konteks tambahan.
+    Sebuah kata hanya dihitung bila seluruhnya berada di dalam jendela: kata dicari di seluruh baris,
+    jadi potongan kata panjang di tepi jendela ("teknik" -> "nik") tidak terbaca (perbaikan 3 Des. 2026).
+    Isi kandidat sendiri tidak ikut dibaca. `judul` (judul kolom CSV) dibaca sebagai konteks tambahan.
     """
     if not kata_konteks:
         return False
-    jendela = teks[max(0, awal - JARAK_KONTEKS) : awal] + " " + teks[akhir : akhir + JARAK_KONTEKS]
-    kata = kata_dalam(jendela)
+    kiri, kanan = max(0, awal - JARAK_KONTEKS), akhir + JARAK_KONTEKS
+    kata = {
+        k for k, s, e in kata_berposisi(teks)
+        if (s >= kiri and e <= awal) or (s >= akhir and e <= kanan)
+    }  # fmt: skip
     if judul:
         kata |= kata_dalam(judul)
     return bool(kata & set(kata_konteks))
