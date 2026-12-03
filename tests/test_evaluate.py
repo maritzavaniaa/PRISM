@@ -110,6 +110,75 @@ def test_kesesuaian_level_memakai_tingkat_setelah_konteks():
     assert ev.kesesuaian_level(labels, {("A", 1, "nik"): "medium"}) == {"n": 1, "sesuai": 0, "rasio": 0.0}
 
 
+def test_label_bawaan_eksternal_di_akar_data_dan_internal_di_repo_prism(tmp_path):
+    assert ev.label_bawaan("eksternal", tmp_path) == tmp_path / "ground_truth_eksternal.csv"
+    assert ev.label_bawaan("eksternal_terpisah", tmp_path) == tmp_path / "ground_truth_eksternal.csv"
+    assert ev.label_bawaan("kalibrasi", None) == ROOT / "data" / "labels" / "ground_truth.csv"
+    assert ev.label_bawaan("eksternal", None) is None
+
+
+def test_split_eksternal_tanpa_akar_data_ditolak(monkeypatch, capsys):
+    monkeypatch.setattr(ev, "periksa_beku", lambda: None)
+    monkeypatch.setattr(ev, "jalankan_prism", lambda *a, **k: pytest.fail("PRISM tidak boleh jalan"))
+    assert ev.main(["--split", "eksternal"]) == 2
+    assert "--akar-data" in capsys.readouterr().err
+
+
+def test_buat_salinan_membaca_dari_akar_data(tmp_path):
+    akar = tmp_path / "konversi"
+    (akar / "data" / "eksternal" / "b").mkdir(parents=True)
+    (akar / "data" / "eksternal" / "b" / "a.txt").write_text("isi\n", encoding="utf-8")
+    tujuan = tmp_path / "salinan"
+    tujuan.mkdir()
+    ev.buat_salinan([label("data/eksternal/b/a.txt", 1, "nik", "positif")], tujuan, akar)
+    assert (tujuan / "data" / "eksternal" / "b" / "a.txt").read_text(encoding="utf-8") == "isi\n"
+
+
+# ---------- kriteria "hasil kurang" (mvp-t5 Langkah 13, disetujui 3 Des. 2026) ----------
+
+
+def lab(baris, jenis, jenis_label, kelompok=""):
+    return {**label("K", baris, jenis, jenis_label), "kelompok": kelompok}
+
+
+def test_kriteria_dengan_hitungan_tangan(tmp_path):
+    # Baris 1-2 NIK positif: baris 1 valid menurut stdnum dan terdeteksi, baris 2 tidak valid dan terlewat.
+    # Baris 3-4 HP berawalan (3 terdeteksi, 4 terlewat), baris 5 HP tanpa awalan (terlewat, tidak masuk K2).
+    # Baris 6 email terdeteksi. Baris 7 pengecoh nik terdeteksi (FP), baris 8 pengecoh hp tidak (TN).
+    (tmp_path / "K").write_text("\n".join(["1111111111111111", "2222222222222222"] + ["x"] * 6) + "\n", encoding="utf-8")
+    labels = [lab(1, "nik", "positif", "nik"), lab(2, "nik", "positif", "nik"), lab(3, "hp", "positif", "hp_berawalan"),
+              lab(4, "hp", "positif", "hp_berawalan"), lab(5, "hp", "positif", "hp_tanpa_awalan"),
+              lab(6, "email", "positif", "email"), lab(7, "nik", "negatif", "pengecoh"), lab(8, "hp", "negatif", "pengecoh")]  # fmt: skip
+    pk = {("K", 1, "nik"): "high", ("K", 3, "hp"): "medium", ("K", 6, "email"): "medium", ("K", 7, "nik"): "medium"}
+    k = ev.kriteria(labels, pk, tmp_path, lambda v: v.startswith("1"), baseline_precision=0.4)
+    nilai = {x["id"]: x["nilai"] for x in k["butir"]}
+    lolos = {x["id"]: x["lolos"] for x in k["butir"]}
+    assert nilai["K1"] == 1.0 and lolos["K1"] is True  # 1 dari 1 NIK valid stdnum
+    assert nilai["K2"] == 0.5 and lolos["K2"] is False  # 1 dari 2 HP berawalan
+    assert nilai["K3"] == 1.0 and lolos["K3"] is True
+    assert nilai["K4"] == pytest.approx(3 / 4) and lolos["K4"] is False  # TP 3, FP 1
+    assert nilai["K5"] == 0.5 and lolos["K5"] is False  # 1 dari 2 pengecoh
+    assert nilai["K6"] == 0.5 and lolos["K6"] is True  # precision NIK PRISM 1/2 > baseline 0,4
+    assert k["recall_nik_semua"] == 0.5
+    assert k["recall_hp_tanpa_awalan"] == 0.0
+    assert k["hasil_kurang"] is True
+
+
+def test_kriteria_tanpa_stdnum_k1_tidak_dinilai_dan_kesimpulan_belum_lengkap(tmp_path):
+    (tmp_path / "K").write_text("1111111111111111\n", encoding="utf-8")
+    labels = [lab(1, "nik", "positif", "nik")]
+    k = ev.kriteria(labels, {("K", 1, "nik"): "high"}, tmp_path, None, baseline_precision=0.5)
+    k1 = next(x for x in k["butir"] if x["id"] == "K1")
+    assert k1["nilai"] is None and k1["lolos"] is None
+    assert k["hasil_kurang"] is None
+
+
+def test_kelompok_hp_tanpa_kolom_memakai_asal_sampel():
+    assert ev.kelompok_hp(label("A", 1, "hp", "positif", asal="hp_tanpa_awalan")) == "hp_tanpa_awalan"
+    assert ev.kelompok_hp(label("A", 1, "hp", "positif", asal="hp")) == "hp_berawalan"
+    assert ev.kelompok_hp(lab(1, "hp", "positif", "hp_tanpa_awalan")) == "hp_tanpa_awalan"
+
+
 def test_deteksi_per_kolom():
     labels = [label("A", 1, "nik", "positif", asal="p"), label("A", 2, "nik", "positif", asal="p"), label("A", 3, "nik", "positif", asal="q")]
     h = ev.deteksi_per(labels, {("A", 1, "nik"): "high", ("A", 3, "nik"): "high"}, "asal_sampel", "positif")
@@ -179,7 +248,7 @@ def test_periksa_beku_menolak_bila_src_berubah_walau_belum_di_commit(tmp_path, m
     assert "berbeda" in ev.periksa_beku()
 
 
-@pytest.mark.parametrize("split", ["uji", "semua"])
+@pytest.mark.parametrize("split", ["uji", "semua", "eksternal", "eksternal_terpisah"])
 def test_split_uji_ditolak_sebelum_beku_dan_prism_tidak_dijalankan(split, monkeypatch, capsys):
     monkeypatch.setattr(ev, "periksa_beku", lambda: "belum beku")
     monkeypatch.setattr(ev, "jalankan_prism", lambda *a, **k: pytest.fail("PRISM tidak boleh jalan"))

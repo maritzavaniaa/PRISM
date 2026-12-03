@@ -40,7 +40,11 @@ sys.path.insert(0, str(ROOT / "src"))
 TINGKAT = ("low", "medium", "high")
 POLA_16 = re.compile(r"(?<!\d)\d{16}(?!\d)", re.ASCII)
 TAG_BEKU = "aturan-beku"
-SPLIT_TERLARANG_SEBELUM_BEKU = ("uji", "semua")
+SPLIT_EKSTERNAL = ("eksternal", "eksternal_terpisah")  # dari convert_eksternal.py
+SPLIT_TERLARANG_SEBELUM_BEKU = ("uji", "semua") + SPLIT_EKSTERNAL
+
+# Kriteria "hasil kurang" (mvp-t5 Langkah 13, disetujui 3 Des. 2026, ditulis sebelum data eksternal dibaca).
+BATAS_K = {"K1": 0.90, "K2": 0.85, "K3": 0.90, "K4": 0.90, "K5": 0.15}
 
 
 # ---------- murni: tanpa berkas, tanpa subprocess (diuji dengan hitungan tangan) ----------
@@ -151,6 +155,62 @@ def deteksi_per(labels, per_kunci: dict, kolom: str, label: str) -> dict:
     return {v: {"n": n[v], "terdeteksi": ada[v], "rasio": bagi(ada[v], n[v])} for v in sorted(n)}
 
 
+def kelompok_hp(r: dict) -> str:
+    """Kolom `kelompok` (data eksternal) bila ada; data internal memakai asal_sampel."""
+    if r.get("kelompok"):
+        return r["kelompok"]
+    return "hp_tanpa_awalan" if r["asal_sampel"] == "hp_tanpa_awalan" else "hp_berawalan"
+
+
+def recall_dari(labels, per_kunci: dict, pilih):
+    sub = [r for r in labels if r["label"] == "positif" and pilih(r)]
+    return bagi(sum(kunci_dari(r) in per_kunci for r in sub), len(sub)), len(sub)
+
+
+def kriteria(labels, per_kunci_medium: dict, salinan: Path, valid_stdnum, baseline_precision) -> dict:
+    """K1-K6 pada ambang medium. `valid_stdnum` None bila python-stdnum tidak ada (K1 tidak dinilai)."""
+    if valid_stdnum is None:
+        k1, n1 = None, 0
+    else:
+        cache = {}
+
+        def nik_valid(r):
+            if r["jenis"] != "nik":
+                return False
+            if r["berkas"] not in cache:
+                with open(salinan / r["berkas"], encoding="utf-8", errors="replace") as f:
+                    cache[r["berkas"]] = f.read().splitlines()
+            return any(valid_stdnum(m.group()) for m in POLA_16.finditer(cache[r["berkas"]][int(r["baris"]) - 1]))
+
+        k1, n1 = recall_dari(labels, per_kunci_medium, nik_valid)
+    k2, n2 = recall_dari(labels, per_kunci_medium, lambda r: r["jenis"] == "hp" and kelompok_hp(r) == "hp_berawalan")
+    k3, n3 = recall_dari(labels, per_kunci_medium, lambda r: r["jenis"] == "email")
+    semua = hitung(labels, per_kunci_medium)
+    nik = hitung([r for r in labels if r["jenis"] == "nik"], {k: v for k, v in per_kunci_medium.items() if k[2] == "nik"})
+
+    def butir(id_, uraian, nilai, n, lolos):
+        return {"id": id_, "uraian": uraian, "nilai": nilai, "n": n, "lolos": None if nilai is None else lolos(nilai)}
+
+    b = [
+        butir("K1", "recall NIK valid menurut python-stdnum >= 0,90", k1, n1, lambda v: v >= BATAS_K["K1"]),
+        butir("K2", "recall HP berawalan (+, 0, 62) >= 0,85", k2, n2, lambda v: v >= BATAS_K["K2"]),
+        butir("K3", "recall email >= 0,90", k3, n3, lambda v: v >= BATAS_K["K3"]),
+        butir("K4", "precision gabungan >= 0,90", semua["precision"], semua["tp"] + semua["fp_pengecoh"] + semua["fp_tak_berlabel"],
+              lambda v: v >= BATAS_K["K4"]),
+        butir("K5", "FPR pengecoh <= 0,15", semua["fpr"], semua["pengecoh"], lambda v: v <= BATAS_K["K5"]),
+        butir("K6", "precision NIK PRISM > baseline \\d{16}", nik["precision"] if baseline_precision is not None else None,
+              nik["tp"] + nik["fp_pengecoh"] + nik["fp_tak_berlabel"], lambda v: v > baseline_precision),
+    ]  # fmt: skip
+    status = [x["lolos"] for x in b]
+    kurang = True if False in status else (None if None in status else False)
+    return {
+        "butir": b, "hasil_kurang": kurang, "baseline_precision_nik": baseline_precision,
+        "recall_nik_semua": recall_dari(labels, per_kunci_medium, lambda r: r["jenis"] == "nik")[0],
+        "recall_hp_tanpa_awalan": recall_dari(labels, per_kunci_medium,
+                                              lambda r: r["jenis"] == "hp" and kelompok_hp(r) == "hp_tanpa_awalan")[0],
+    }  # fmt: skip
+
+
 def baseline_16_digit(salinan: Path, berkas) -> dict:
     """Baseline `\\d{16}` polos: kunci (berkas, baris, 'nik') untuk tiap baris yang memuat 16 digit berurutan."""
     hasil = {}
@@ -194,6 +254,13 @@ def bandingkan_stdnum(salinan: Path, labels, valid_stdnum, tingkat_prism, samark
 # ---------- yang menyentuh berkas, git, dan subprocess ----------
 
 
+def label_bawaan(split: str, akar_data):
+    """Data eksternal tinggal di repo data (`<repo data>/konversi`), data internal di repo PRISM."""
+    if split in SPLIT_EKSTERNAL:
+        return Path(akar_data) / "ground_truth_eksternal.csv" if akar_data else None
+    return ROOT / "data" / "labels" / "ground_truth.csv"
+
+
 def muat_label(path, split: str) -> list:
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -211,11 +278,11 @@ def periksa_beku():
     return None
 
 
-def buat_salinan(labels, tujuan: Path):
+def buat_salinan(labels, tujuan: Path, akar: Path = ROOT):
     berkas = sorted({r["berkas"] for r in labels})
     for b in berkas:
         (tujuan / b).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / b, tujuan / b)
+        shutil.copy2(Path(akar) / b, tujuan / b)
     return berkas
 
 
@@ -288,13 +355,23 @@ def ke_markdown(h: dict) -> str:
             for d in s["selisih"]:
                 o.append(f"| {d['berkas']} | {d['baris']} | {d['label']} | {d['asal_sampel']} | {d['nilai']} | {'valid' if d['stdnum_valid'] else 'tidak valid'} | {d['tingkat_prism']} |")  # fmt: skip
             o.append("")
+    k = h["kriteria"]
+    kesimpulan = {True: "**hasil kurang**", False: "tidak kurang (semua kriteria lolos)", None: "belum lengkap (ada kriteria yang tidak bisa dinilai)"}
+    o += ["## Kriteria \"hasil kurang\" (ambang medium; disetujui 3 Des. 2026)", "",
+          "| kriteria | uraian | n | nilai | lolos |", "|---|---|---|---|---|"]  # fmt: skip
+    for x in k["butir"]:
+        o.append(f"| {x['id']} | {x['uraian']} | {x['n']} | {sel(x['nilai'])} | {'-' if x['lolos'] is None else ('ya' if x['lolos'] else 'TIDAK')} |")
+    o += ["", f"Baseline precision NIK: {sel(k['baseline_precision_nik'])}. Recall semua NIK: {sel(k['recall_nik_semua'])}. "
+          f"Recall HP tanpa awalan (dilaporkan, tidak dinilai): {sel(k['recall_hp_tanpa_awalan'])}.", "",
+          f"Kesimpulan: {kesimpulan[k['hasil_kurang']]}.", ""]  # fmt: skip
     return "\n".join(o)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Evaluasi PRISM terhadap ground_truth.csv")
-    ap.add_argument("--split", required=True, choices=("kalibrasi", "uji", "semua"))
-    ap.add_argument("--label", default=str(ROOT / "data" / "labels" / "ground_truth.csv"))
+    ap.add_argument("--split", required=True, choices=("kalibrasi", "uji", "semua") + SPLIT_EKSTERNAL)
+    ap.add_argument("--label", default=None, help="bawaan: data/labels/ground_truth.csv, atau <akar-data>/ground_truth_eksternal.csv")
+    ap.add_argument("--akar-data", default=None, help="folder konversi/ di repo data; wajib untuk split eksternal")
     ap.add_argument("--keluar", default=str(ROOT / "evaluation" / "results"))
     ap.add_argument("--tanggal", default=date.today().isoformat())
     a = ap.parse_args(argv)
@@ -305,14 +382,19 @@ def main(argv=None) -> int:
             print(f"DITOLAK: split `{a.split}` hanya boleh dijalankan setelah aturan beku: {alasan}", file=sys.stderr)
             return 2
 
-    labels = muat_label(a.label, a.split)
+    akar = Path(a.akar_data).expanduser().resolve() if a.akar_data else ROOT
+    path_label = a.label or label_bawaan(a.split, a.akar_data and akar)
+    if path_label is None:
+        print(f"Split `{a.split}` butuh --akar-data (folder konversi/ di repo data).", file=sys.stderr)
+        return 2
+    labels = muat_label(path_label, a.split)
     if not labels:
         print(f"Tidak ada label untuk split `{a.split}`.", file=sys.stderr)
         return 2
 
     with tempfile.TemporaryDirectory() as tmp:
         salinan = Path(tmp)
-        berkas = buat_salinan(labels, salinan)
+        berkas = buat_salinan(labels, salinan, akar)
         temuan = {}
         for t in TINGKAT:
             temuan[t], _ = jalankan_prism(salinan, t)
@@ -334,8 +416,11 @@ def main(argv=None) -> int:
             from prism.report import mask
 
             std = bandingkan_stdnum(salinan, labels, stdnum_nik.is_valid, assess_nik, mask)
+            valid_stdnum = stdnum_nik.is_valid
         except ImportError:
-            std = None
+            std = valid_stdnum = None
+        baseline = hitung(nik, baseline_16_digit(salinan, berkas))
+        krit = kriteria(labels, pk_med, salinan, valid_stdnum, baseline["precision"])
 
         hasil = {
             "split": a.split, "tanggal": a.tanggal, "jumlah_berkas": len(berkas), "jumlah_label": len(labels),
@@ -347,10 +432,11 @@ def main(argv=None) -> int:
             "recall_per_asal_sampel": deteksi_per(labels, pk_med, "asal_sampel", "positif"),
             "fp_per_asal_sampel": deteksi_per(labels, pk_med, "asal_sampel", "negatif"),
             "baseline_16_digit": {
-                "baseline": hitung(nik, baseline_16_digit(salinan, berkas)),
+                "baseline": baseline,
                 "prism_medium": hitung(nik, {k: v for k, v in pk_med.items() if k[2] == "nik"}),
             },
             "stdnum": std,
+            "kriteria": krit,
         }  # fmt: skip
 
     keluar = Path(a.keluar)

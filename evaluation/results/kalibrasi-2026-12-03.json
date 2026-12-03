@@ -5,7 +5,7 @@
   "jumlah_label": 188,
   "positif": 142,
   "pengecoh": 46,
-  "waktu_detik": 0.05165662500075996,
+  "waktu_detik": 0.05271241697482765,
   "per_ambang": {
     "low": {
       "semua": {
@@ -372,5 +372,55 @@
         "tingkat_prism": "medium"
       }
     ]
+  },
+  "kriteria": {
+    "butir": [
+      {
+        "id": "K1",
+        "uraian": "recall NIK valid menurut python-stdnum >= 0,90",
+        "nilai": 1.0,
+        "n": 60,
+        "lolos": true
+      },
+      {
+        "id": "K2",
+        "uraian": "recall HP berawalan (+, 0, 62) >= 0,85",
+        "nilai": 1.0,
+        "n": 27,
+        "lolos": true
+      },
+      {
+        "id": "K3",
+        "uraian": "recall email >= 0,90",
+        "nilai": 1.0,
+        "n": 29,
+        "lolos": true
+      },
+      {
+        "id": "K4",
+        "uraian": "precision gabungan >= 0,90",
+        "nilai": 1.0,
+        "n": 142,
+        "lolos": true
+      },
+      {
+        "id": "K5",
+        "uraian": "FPR pengecoh <= 0,15",
+        "nilai": 0.0,
+        "n": 46,
+        "lolos": true
+      },
+      {
+        "id": "K6",
+        "uraian": "precision NIK PRISM > baseline \\d{16}",
+        "nilai": 1.0,
+        "n": 66,
+        "lolos": true
+      }
+    ],
+    "hasil_kurang": false,
+    "baseline_precision_nik": 0.8354430379746836,
+    "recall_nik_semua": 1.0,
+    "recall_hp_tanpa_awalan": 1.0
   }
 }

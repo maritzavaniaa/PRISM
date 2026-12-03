@@ -1,6 +1,6 @@
 # Hasil evaluasi: split `kalibrasi` (2026-12-03)
 
-Berkas: 12, label: 188 (142 positif, 46 pengecoh). Waktu pindai (median 3 kali, `--min-level medium`): 0.052 detik.
+Berkas: 12, label: 188 (142 positif, 46 pengecoh). Waktu pindai (median 3 kali, `--min-level medium`): 0.053 detik.
 
 ## Metrik per ambang (semua jenis)
 
@@ -90,4 +90,19 @@ Selisih: 4 kandidat (nilai disamarkan).
 | data/synthetic/layanan_publik/csv_07.csv | 2 | positif | nik | ************0000 | tidak valid | high |
 | data/synthetic/layanan_publik/csv_07.csv | 8 | positif | nik | ************0000 | tidak valid | medium |
 | data/synthetic/layanan_publik/md_02.md | 6 | positif | nik | ************0000 | tidak valid | medium |
+
+## Kriteria "hasil kurang" (ambang medium; disetujui 3 Des. 2026)
+
+| kriteria | uraian | n | nilai | lolos |
+|---|---|---|---|---|
+| K1 | recall NIK valid menurut python-stdnum >= 0,90 | 60 | 1.000 | ya |
+| K2 | recall HP berawalan (+, 0, 62) >= 0,85 | 27 | 1.000 | ya |
+| K3 | recall email >= 0,90 | 29 | 1.000 | ya |
+| K4 | precision gabungan >= 0,90 | 142 | 1.000 | ya |
+| K5 | FPR pengecoh <= 0,15 | 46 | 0.000 | ya |
+| K6 | precision NIK PRISM > baseline \d{16} | 66 | 1.000 | ya |
+
+Baseline precision NIK: 0.835. Recall semua NIK: 1.000. Recall HP tanpa awalan (dilaporkan, tidak dinilai): 1.000.
+
+Kesimpulan: tidak kurang (semua kriteria lolos).
 
