@@ -6,7 +6,7 @@ Pakai (dari akar repo PRISM, HANYA setelah tag beku `v1.0.0`, lihat evaluate.TAG
 Format masukan: prompt v1 (docs/planning/prompt-data-uji-eksternal-v1.md bagian 4).
 Aturan konversi (ditetapkan 3 Des. 2026, sebelum data dibaca):
 - Satu berkas `mentah/*.md` = satu batch. Berkas yang namanya memuat `fail` dilewati.
-- Blok berkas dimulai baris `=== BERKAS: path ===` (boleh bertanda ** atau backtick). Isinya baris di
+- Blok berkas dimulai baris `=== BERKAS: path ===` (boleh bertanda **, backtick, atau `\` di depan). Isinya baris di
   antara pagar ``` PERTAMA dan pagar ``` TERAKHIR sebelum judul berikutnya, baris `SELESAI:`, atau akhir
   berkas, sehingga pagar bersarang di Markdown ikut sebagai isi. Blok tanpa dua pagar dikeluarkan.
 - Penanda `[[jenis|asal|NILAI]]` (positif) dan `[[!jenis|asal|NILAI]]` (pengecoh), jenis nik/hp/email,
@@ -15,14 +15,17 @@ Aturan konversi (ditetapkan 3 Des. 2026, sebelum data dibaca):
   sebelum @) diganti X sepanjang nilainya dan tidak berlabel. Pengecoh tidak dicek.
 - Satu kunci (berkas, baris, jenis) satu label. Bila positif dan pengecoh sejenis ada di baris yang sama,
   label positif dan konfliknya dihitung.
-- Batch yang lebih dari 20 % penandanya dikeluarkan (rusak + melanggar) diberi split `eksternal_terpisah`,
-  selainnya `eksternal`.
+- Batch yang jumlah penandanya kurang dari 50 % klaim baris `SELESAI` diberi split `tidak_berlabel` dan
+  tidak dinilai (keputusan B, 3 Des. 2026). Selain itu, batch yang lebih dari 20 % penandanya dikeluarkan
+  (rusak + melanggar) diberi split `eksternal_terpisah`, selainnya `eksternal`.
+- `berkas_eksternal.csv` mendaftar SEMUA berkas hasil konversi beserta split-nya, termasuk yang tanpa label.
 - Kolom tambahan `kelompok`: nik, hp_berawalan (+, 0, atau 62 di depan), hp_tanpa_awalan, email, pengecoh.
 
 Keluaran ditulis di repo data, bukan di repo PRISM (keputusan 3 Des. 2026), bawaan `<repo data>/konversi/`:
     data/eksternal/<batch>/...        berkas uji
     ground_truth_eksternal.csv        label
-    ringkasan.json                    commit repo data, SHA-256 tiap berkas mentah, statistik per batch
+    berkas_eksternal.csv              semua berkas dan split-nya (termasuk berkas tanpa label)
+    ringkasan.json                   commit repo data, SHA-256 tiap berkas mentah, statistik per batch
 Evaluasi: evaluate.py --split eksternal --akar-data <repo data>/konversi
 """
 
@@ -43,8 +46,12 @@ KOLOM = ["berkas", "baris", "jenis", "label", "level_diharapkan", "asal_sampel",
 AWALAN = "data/eksternal"
 BATAS_DIKELUARKAN = 0.20
 
-POLA_JUDUL = re.compile(r"^\s*(?:\*\*)?\s*===\s*BERKAS:\s*(.*?)\s*===\s*(?:\*\*)?\s*$")
+# `\` opsional di depan ===: tombol Copy ChatGPT menulis "\=== BERKAS: ... ===" (perbaikan 3 Des. 2026,
+# ditemukan setelah konversi pertama; hanya pengurai yang berubah, bukan aturan PRISM).
+POLA_JUDUL = re.compile(r"^\s*(?:\*\*)?\s*\\?===\s*BERKAS:\s*(.*?)\s*===\s*(?:\*\*)?\s*$")
 POLA_SELESAI = re.compile(r"^\s*(?:\*\*)?\s*SELESAI\s*:")
+POLA_KLAIM = re.compile(r"SELESAI\W*(\d+)\s*berkas\W*(\d+)\s*positif\W*(\d+)\s*pengecoh", re.IGNORECASE)
+BATAS_KLAIM = 0.50  # keputusan B (3 Des. 2026): penanda < 50 % klaim SELESAI -> batch tidak_berlabel
 POLA_PENANDA = re.compile(r"\[\[(.*?)\]\]")
 POLA_PENANDA_SAH = re.compile(r"^(!?)(nik|hp|email)\|([^|]*)\|(.+)$")
 
@@ -66,6 +73,12 @@ def pecah_blok(teks: str) -> list:
         pagar = [j for j in range(i + 1, akhir) if baris[j].lstrip().startswith("```")]
         hasil.append((path, baris[pagar[0] + 1 : pagar[-1]] if len(pagar) >= 2 else None))
     return hasil
+
+
+def baca_klaim(teks: str):
+    """(positif, pengecoh) dari baris `SELESAI: n berkas, p positif, d pengecoh`, atau None."""
+    m = POLA_KLAIM.search(teks)
+    return (int(m.group(2)), int(m.group(3))) if m else None
 
 
 def bersihkan_path(path: str) -> str:
@@ -162,8 +175,16 @@ def ubah_batch(nama: str, teks: str) -> dict:
                     if lab == "positif":
                         peta[kunci] = baris_label
         berkas.append((rel, hasil_baris))
+    klaim = baca_klaim(teks)
+    st["klaim_positif"], st["klaim_pengecoh"] = klaim if klaim else (None, None)
     dikeluarkan = st["penanda_rusak"] + st["melanggar_keamanan"]
-    st["split"] = "eksternal_terpisah" if st["penanda"] and dikeluarkan / st["penanda"] > BATAS_DIKELUARKAN else "eksternal"
+    if klaim and sum(klaim) and st["penanda"] < BATAS_KLAIM * sum(klaim):
+        st["split"] = "tidak_berlabel"  # nilai di berkas tidak ditandai: kunci jawaban tidak bisa dipercaya
+    elif st["penanda"] and dikeluarkan / st["penanda"] > BATAS_DIKELUARKAN:
+        st["split"] = "eksternal_terpisah"
+    else:
+        st["split"] = "eksternal"
+    st["berkas"] = len(berkas)
     label = sorted(peta.values(), key=lambda r: (r["berkas"], int(r["baris"]), r["jenis"]))
     for r in label:
         r["split"] = st["split"]
@@ -201,7 +222,7 @@ def main(argv=None) -> int:
         print("DITOLAK: folder mentah harus berada di repo git dan tanpa perubahan yang belum di-commit.", file=sys.stderr)
         return 2
 
-    semua_berkas, semua_label, batch, sha, dilewati = [], [], {}, {}, []
+    semua_berkas, semua_label, batch, sha, dilewati, daftar = [], [], {}, {}, [], []
     for p in sorted(mentah.glob("*.md")):
         if "fail" in p.stem.lower():
             dilewati.append(p.name)
@@ -212,6 +233,7 @@ def main(argv=None) -> int:
         semua_berkas += h["berkas"]
         semua_label += h["label"]
         batch[p.stem] = h["statistik"]
+        daftar += [{"berkas": rel, "split": h["statistik"]["split"]} for rel, _ in h["berkas"]]
 
     keluar = Path(a.keluar).expanduser().resolve() if a.keluar else mentah.parent / "konversi"
     if (keluar / AWALAN).exists():
@@ -226,6 +248,13 @@ def main(argv=None) -> int:
         w = csv.DictWriter(f, fieldnames=KOLOM, lineterminator="\n")
         w.writeheader()
         w.writerows(semua_label)
+
+    # Semua berkas, termasuk yang tanpa label: evaluate.py memindai semuanya supaya salah lapor di
+    # berkas tanpa label ikut terhitung (FP tak berlabel).
+    with open(keluar / "berkas_eksternal.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["berkas", "split"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(daftar)
 
     total = {k: sum(s[k] for s in batch.values()) for k in
              ("blok", "blok_rusak", "penanda", "penanda_rusak", "melanggar_keamanan", "konflik_sekunci", "positif", "pengecoh")}  # fmt: skip

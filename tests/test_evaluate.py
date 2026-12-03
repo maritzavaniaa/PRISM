@@ -124,6 +124,16 @@ def test_split_eksternal_tanpa_akar_data_ditolak(monkeypatch, capsys):
     assert "--akar-data" in capsys.readouterr().err
 
 
+def test_daftar_berkas_eksternal_memuat_berkas_tanpa_label(tmp_path):
+    # Berkas tanpa label tetap dipindai, supaya salah lapor di dalamnya terhitung sebagai FP tak berlabel.
+    (tmp_path / "berkas_eksternal.csv").write_text(
+        "berkas,split\nd/a.txt,eksternal\nd/kosong.txt,eksternal\nd/z.txt,tidak_berlabel\n", encoding="utf-8")  # fmt: skip
+    labels = [label("d/a.txt", 1, "nik", "positif", split="eksternal")]
+    assert ev.daftar_berkas(labels, tmp_path, "eksternal") == ["d/a.txt", "d/kosong.txt"]
+    # Tanpa berkas daftar (data internal): hanya berkas berlabel.
+    assert ev.daftar_berkas(labels, tmp_path / "tidak-ada", "kalibrasi") == ["d/a.txt"]
+
+
 def test_buat_salinan_membaca_dari_akar_data(tmp_path):
     akar = tmp_path / "konversi"
     (akar / "data" / "eksternal" / "b").mkdir(parents=True)

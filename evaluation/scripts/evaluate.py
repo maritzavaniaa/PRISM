@@ -278,8 +278,20 @@ def periksa_beku():
     return None
 
 
-def buat_salinan(labels, tujuan: Path, akar: Path = ROOT):
-    berkas = sorted({r["berkas"] for r in labels})
+def daftar_berkas(labels, akar: Path, split: str) -> list:
+    """Berkas yang dipindai: semua berkas berlabel, ditambah (data eksternal) semua berkas di
+    `berkas_eksternal.csv` dengan split yang sama, termasuk yang tanpa label. Tanpa itu, salah lapor
+    di berkas tanpa label tidak pernah terhitung (perbaikan 3 Des. 2026)."""
+    berkas = {r["berkas"] for r in labels}
+    path = Path(akar) / "berkas_eksternal.csv"
+    if path.exists():
+        with open(path, encoding="utf-8", newline="") as f:
+            berkas |= {d["berkas"] for d in csv.DictReader(f) if d["split"] == split}
+    return sorted(berkas)
+
+
+def buat_salinan(labels, tujuan: Path, akar: Path = ROOT, berkas=None):
+    berkas = sorted({r["berkas"] for r in labels}) if berkas is None else berkas
     for b in berkas:
         (tujuan / b).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(Path(akar) / b, tujuan / b)
@@ -394,7 +406,7 @@ def main(argv=None) -> int:
 
     with tempfile.TemporaryDirectory() as tmp:
         salinan = Path(tmp)
-        berkas = buat_salinan(labels, salinan, akar)
+        berkas = buat_salinan(labels, salinan, akar, daftar_berkas(labels, akar, a.split))
         temuan = {}
         for t in TINGKAT:
             temuan[t], _ = jalankan_prism(salinan, t)

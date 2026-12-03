@@ -85,6 +85,14 @@ def test_judul_tebal_atau_berbacktick_tetap_dikenali():
     assert [p for p, _ in ubah(teks)["berkas"]] == ["data/eksternal/x_batch1/src/a.py"]
 
 
+def test_judul_berawalan_garis_miring_dari_tombol_copy_tetap_dikenali():
+    # Tombol Copy ChatGPT menulis "\=== BERKAS: ... ===" (escape Markdown). Ditemukan 3 Des. 2026.
+    teks = f"\\=== BERKAS: config/app.yaml ===\n\n{F}\nhp: [[hp|x|0812-555-1234]]\n{F}\n"
+    h = ubah(teks)
+    assert [p for p, _ in h["berkas"]] == ["data/eksternal/x_batch1/config/app.yaml"]
+    assert len(h["label"]) == 1
+
+
 def test_blok_tanpa_pagar_dikeluarkan_dan_dihitung():
     teks = f"=== BERKAS: a.txt ===\ntanpa pagar\n=== BERKAS: b.txt ===\n{F}\nok\n{F}\n"
     h = ubah(teks)
@@ -194,6 +202,34 @@ def test_batch_dengan_lebih_dari_20_persen_penanda_dikeluarkan_dipisah():
     assert {r["split"] for r in h["label"]} == {"eksternal_terpisah"}
 
 
+def test_klaim_selesai_dibaca():
+    assert kv.baca_klaim("x\nSELESAI: 20 berkas, 41 positif, 19 pengecoh\n") == (41, 19)
+    assert kv.baca_klaim("**SELESAI:** 20 berkas, 7 positif, 0 pengecoh") == (7, 0)
+    assert kv.baca_klaim("tanpa baris akhir") is None
+
+
+def test_batch_dengan_penanda_kurang_dari_separuh_klaim_menjadi_tidak_berlabel():
+    # Keputusan B (3 Des. 2026): 2 penanda dari klaim 10 -> tidak_berlabel, tidak dinilai.
+    isi = "[[hp|x|0812-555-1234]]\n[[!hp|x|021-555-0000]]"
+    teks = f"=== BERKAS: a.txt ===\n{F}\n{isi}\n{F}\nSELESAI: 1 berkas, 8 positif, 2 pengecoh\n"
+    h = ubah(teks)
+    assert h["statistik"]["split"] == "tidak_berlabel"
+    assert h["statistik"]["klaim_positif"] == 8 and h["statistik"]["klaim_pengecoh"] == 2
+    assert {r["split"] for r in h["label"]} == {"tidak_berlabel"}
+
+
+def test_batch_dengan_penanda_tepat_separuh_klaim_tetap_dinilai():
+    isi = "\n".join(f"[[hp|x|0812-555-{1000 + i}]]" for i in range(5))
+    teks = f"=== BERKAS: a.txt ===\n{F}\n{isi}\n{F}\nSELESAI: 1 berkas, 10 positif, 0 pengecoh\n"
+    assert ubah(teks)["statistik"]["split"] == "eksternal"
+
+
+def test_batch_tanpa_baris_selesai_tidak_dicek_klaim():
+    teks = f"=== BERKAS: a.txt ===\n{F}\n[[hp|x|0812-555-1234]]\n{F}\n"
+    h = ubah(teks)
+    assert h["statistik"]["split"] == "eksternal" and h["statistik"]["klaim_positif"] is None
+
+
 # --- main: pengaman beku dan keluaran ---
 
 
@@ -228,6 +264,10 @@ def test_main_menulis_berkas_label_dan_ringkasan_serta_melewati_berkas_gagal(tmp
         rows = list(csv.DictReader(f))
     assert list(rows[0]) == kv.KOLOM
     assert len(rows) == 5
+    with open(out / "berkas_eksternal.csv", encoding="utf-8", newline="") as f:
+        daftar = list(csv.DictReader(f))
+    assert {d["berkas"] for d in daftar} == {"data/eksternal/x_batch1/config/app.env", "data/eksternal/x_batch1/data/kontak.csv"}
+    assert {d["split"] for d in daftar} == {"eksternal"}
     r = json.loads((out / "ringkasan.json").read_text(encoding="utf-8"))
     assert r["commit_data"] == "abc123"
     assert list(r["batch"]) == ["x_batch1"] and r["dilewati"] == ["x_batch4_fail1.md"]
