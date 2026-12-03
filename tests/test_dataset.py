@@ -124,6 +124,21 @@ def test_nik_positif_ada_tiap_tingkat_dan_negatif_low_ada(label):
     assert any(b["label"] == "negatif" and b["level_diharapkan"] == "low" for b in label)
 
 
+def test_nik_bulan_salah_positif_hanya_bila_berkata_nik_atau_ktp(label):
+    # Keputusan A2 (3 Des. 2026): penulis menyebut angka itu NIK -> data pribadi walau bulannya cacat.
+    def berkonteks(b):
+        return bool({k.removeprefix("header:") for k in b["kata_konteks"].split(",")} & {"nik", "ktp"})
+
+    bulan_salah = [b for b in label if b["asal_sampel"] in ("bulan_salah", "nik_bulan_salah_berkonteks")]
+    assert bulan_salah
+    for b in bulan_salah:
+        if berkonteks(b):
+            assert (b["label"], b["asal_sampel"]) == ("positif", "nik_bulan_salah_berkonteks"), b
+        else:
+            assert (b["label"], b["asal_sampel"]) == ("negatif", "bulan_salah"), b
+        assert b["level_diharapkan"] == "low"
+
+
 # --- assess_nik sama dengan level_diharapkan ---
 
 

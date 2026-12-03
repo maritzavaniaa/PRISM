@@ -122,6 +122,7 @@ def test_rule_hp_terdaftar_dan_punya_kata_konteks():
     assert HP in RULES and HP.id == "hp"
     assert set(HP.context) == {
         "hp", "telp", "telepon", "wa", "whatsapp", "kontak", "phone", "mobile", "tel", "msisdn",
+        "ponsel", "handphone", "seluler", "selular", "contact",
     }  # fmt: skip
 
 

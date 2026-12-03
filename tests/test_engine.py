@@ -153,6 +153,13 @@ def test_isi_kandidat_sendiri_tidak_dibaca_sebagai_konteks():
         ("phone: 81234567890", MEDIUM),  # kata konteks berbahasa Inggris
         ("wa 81234567890", MEDIUM),
         ("water 81234567890", LOW),
+        # Ditambah 3 Des. 2026 (kalibrasi langkah 13): sinonim HP yang terlewat.
+        ("Nomor ponsel Siti adalah 81234567890", MEDIUM),
+        ("no_handphone: 81234567890", MEDIUM),
+        ("nomor seluler 81234567890", MEDIUM),
+        ("telepon selular 081234567890", HIGH),
+        ('"contact": "81234567890"', MEDIUM),
+        ("contacts 81234567890", LOW),  # kata utuh: "contacts" bukan "contact"
     ],
 )
 def test_konteks_hp(teks, diharapkan):

@@ -2,26 +2,26 @@
   "seed": 20261126,
   "semua": {
     "total": 595,
-    "positif": 438,
-    "negatif": 157
+    "positif": 445,
+    "negatif": 150
   },
   "per_split": {
     "kalibrasi": {
       "total": 188,
-      "positif": 140,
-      "negatif": 48
+      "positif": 142,
+      "negatif": 46
     },
     "uji": {
       "total": 407,
-      "positif": 298,
-      "negatif": 109
+      "positif": 303,
+      "negatif": 104
     }
   },
   "per_jenis": {
     "nik": {
       "total": 250,
-      "positif": 192,
-      "negatif": 58
+      "positif": 199,
+      "negatif": 51
     },
     "hp": {
       "total": 216,
@@ -37,7 +37,7 @@
   "per_asal_sampel": {
     "acak16": 20,
     "acak16_kata_nik": 1,
-    "bulan_salah": 14,
+    "bulan_salah": 7,
     "email": 91,
     "email_perusahaan": 38,
     "hp": 101,
@@ -47,6 +47,7 @@
     "kk": 20,
     "nik": 153,
     "nik_berpemisah": 3,
+    "nik_bulan_salah_berkonteks": 7,
     "nik_dua_sekaligus": 1,
     "npwp_op": 15,
     "rekening": 17,

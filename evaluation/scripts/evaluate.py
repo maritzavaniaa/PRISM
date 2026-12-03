@@ -112,14 +112,30 @@ def precision_per_tingkat(labels, per_kunci_low: dict) -> dict:
     return hasil
 
 
+KATA_BUKAN_KONTEKS = {"kk", "npwp"}  # dicatat di kata_konteks untuk asal sampel, tetapi tidak menaikkan tingkat
+
+
+def tingkat_harapan_akhir(r: dict) -> str:
+    """`level_diharapkan` adalah tingkat bukti sebelum konteks (= assess_*). Tingkat akhir naik satu
+    bila kata_konteks memuat kata konteks PRISM (termasuk `header:` judul kolom CSV), maksimal high."""
+    level = r["level_diharapkan"]
+    if not level:
+        return ""
+    kata = {k.removeprefix("header:") for k in r["kata_konteks"].split(",") if k}
+    if kata - KATA_BUKAN_KONTEKS:
+        return TINGKAT[min(TINGKAT.index(level) + 1, len(TINGKAT) - 1)]
+    return level
+
+
 def kesesuaian_level(labels, per_kunci_low: dict) -> dict:
-    """Dari positif yang punya `level_diharapkan`: berapa yang tingkat akhirnya sama persis."""
+    """Dari positif yang punya `level_diharapkan`: berapa yang tingkat akhirnya sama persis
+    dengan tingkat harapan setelah konteks."""
     n = sesuai = 0
     for r in labels:
         if r["label"] != "positif" or not r["level_diharapkan"]:
             continue
         n += 1
-        sesuai += per_kunci_low.get(kunci_dari(r)) == r["level_diharapkan"]
+        sesuai += per_kunci_low.get(kunci_dari(r)) == tingkat_harapan_akhir(r)
     return {"n": n, "sesuai": sesuai, "rasio": bagi(sesuai, n)}
 
 

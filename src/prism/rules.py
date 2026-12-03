@@ -127,7 +127,11 @@ HP = Rule(
     id="hp",
     regex=POLA_HP,
     assess=assess_hp,
-    context=("hp", "telp", "telepon", "wa", "whatsapp", "kontak", "phone", "mobile", "tel", "msisdn"),
+    # ponsel, handphone, seluler, selular, contact: ditambah 3 Des. 2026 (kalibrasi langkah 13).
+    context=(
+        "hp", "telp", "telepon", "wa", "whatsapp", "kontak", "phone", "mobile", "tel", "msisdn",
+        "ponsel", "handphone", "seluler", "selular", "contact",
+    ),  # fmt: skip
 )
 
 

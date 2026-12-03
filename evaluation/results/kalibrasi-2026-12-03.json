@@ -1,0 +1,376 @@
+{
+  "split": "kalibrasi",
+  "tanggal": "2026-12-03",
+  "jumlah_berkas": 12,
+  "jumlah_label": 188,
+  "positif": 142,
+  "pengecoh": 46,
+  "waktu_detik": 0.05165662500075996,
+  "per_ambang": {
+    "low": {
+      "semua": {
+        "positif": 142,
+        "pengecoh": 46,
+        "tp": 142,
+        "fn": 0,
+        "fp_pengecoh": 22,
+        "fp_tak_berlabel": 0,
+        "tn": 24,
+        "precision": 0.8658536585365854,
+        "recall": 1.0,
+        "f1": 0.9281045751633987,
+        "fpr": 0.4782608695652174
+      },
+      "nik": {
+        "positif": 66,
+        "pengecoh": 16,
+        "tp": 66,
+        "fn": 0,
+        "fp_pengecoh": 13,
+        "fp_tak_berlabel": 0,
+        "tn": 3,
+        "precision": 0.8354430379746836,
+        "recall": 1.0,
+        "f1": 0.9103448275862069,
+        "fpr": 0.8125
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 47,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 29,
+        "fn": 0,
+        "fp_pengecoh": 9,
+        "fp_tak_berlabel": 0,
+        "tn": 0,
+        "precision": 0.7631578947368421,
+        "recall": 1.0,
+        "f1": 0.8656716417910448,
+        "fpr": 1.0
+      }
+    },
+    "medium": {
+      "semua": {
+        "positif": 142,
+        "pengecoh": 46,
+        "tp": 142,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 46,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "nik": {
+        "positif": 66,
+        "pengecoh": 16,
+        "tp": 66,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 47,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 29,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "high": {
+      "semua": {
+        "positif": 142,
+        "pengecoh": 46,
+        "tp": 105,
+        "fn": 37,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 46,
+        "precision": 1.0,
+        "recall": 0.7394366197183099,
+        "f1": 0.8502024291497975,
+        "fpr": 0.0
+      },
+      "nik": {
+        "positif": 66,
+        "pengecoh": 16,
+        "tp": 60,
+        "fn": 6,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 16,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "fpr": 0.0
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 30,
+        "fn": 17,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 0.6382978723404256,
+        "f1": 0.7792207792207793,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 15,
+        "fn": 14,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.5172413793103449,
+        "f1": 0.6818181818181819,
+        "fpr": 0.0
+      }
+    }
+  },
+  "precision_per_tingkat": {
+    "low": {
+      "n": 22,
+      "tp": 0,
+      "fp_pengecoh": 22,
+      "fp_tak_berlabel": 0,
+      "precision": 0.0
+    },
+    "medium": {
+      "n": 37,
+      "tp": 37,
+      "fp_pengecoh": 0,
+      "fp_tak_berlabel": 0,
+      "precision": 1.0
+    },
+    "high": {
+      "n": 105,
+      "tp": 105,
+      "fp_pengecoh": 0,
+      "fp_tak_berlabel": 0,
+      "precision": 1.0
+    }
+  },
+  "kesesuaian_level": {
+    "n": 66,
+    "sesuai": 66,
+    "rasio": 1.0
+  },
+  "recall_per_jenis_berkas": {
+    "csv": {
+      "n": 70,
+      "terdeteksi": 70,
+      "rasio": 1.0
+    },
+    "kode": {
+      "n": 26,
+      "terdeteksi": 26,
+      "rasio": 1.0
+    },
+    "log": {
+      "n": 16,
+      "terdeteksi": 16,
+      "rasio": 1.0
+    },
+    "md": {
+      "n": 24,
+      "terdeteksi": 24,
+      "rasio": 1.0
+    },
+    "yaml": {
+      "n": 6,
+      "terdeteksi": 6,
+      "rasio": 1.0
+    }
+  },
+  "recall_per_asal_sampel": {
+    "email": {
+      "n": 29,
+      "terdeteksi": 29,
+      "rasio": 1.0
+    },
+    "hp": {
+      "n": 27,
+      "terdeteksi": 27,
+      "rasio": 1.0
+    },
+    "hp_tanpa_awalan": {
+      "n": 20,
+      "terdeteksi": 20,
+      "rasio": 1.0
+    },
+    "kk": {
+      "n": 7,
+      "terdeteksi": 7,
+      "rasio": 1.0
+    },
+    "nik": {
+      "n": 54,
+      "terdeteksi": 54,
+      "rasio": 1.0
+    },
+    "nik_bulan_salah_berkonteks": {
+      "n": 2,
+      "terdeteksi": 2,
+      "rasio": 1.0
+    },
+    "npwp_op": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    }
+  },
+  "fp_per_asal_sampel": {
+    "acak16": {
+      "n": 8,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "bulan_salah": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_perusahaan": {
+      "n": 9,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_transaksi": {
+      "n": 5,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "rekening": {
+      "n": 7,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "timestamp": {
+      "n": 13,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "uuid": {
+      "n": 3,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    }
+  },
+  "baseline_16_digit": {
+    "baseline": {
+      "positif": 66,
+      "pengecoh": 16,
+      "tp": 66,
+      "fn": 0,
+      "fp_pengecoh": 13,
+      "fp_tak_berlabel": 0,
+      "tn": 3,
+      "precision": 0.8354430379746836,
+      "recall": 1.0,
+      "f1": 0.9103448275862069,
+      "fpr": 0.8125
+    },
+    "prism_medium": {
+      "positif": 66,
+      "pengecoh": 16,
+      "tp": 66,
+      "fn": 0,
+      "fp_pengecoh": 0,
+      "fp_tak_berlabel": 0,
+      "tn": 16,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    }
+  },
+  "stdnum": {
+    "tabel_silang": {
+      "stdnum_valid_prism_terima": 60,
+      "stdnum_valid_prism_tolak": 0,
+      "stdnum_tidak_valid_prism_terima": 4,
+      "stdnum_tidak_valid_prism_tolak": 15
+    },
+    "selisih": [
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_03.csv",
+        "baris": 5,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_07.csv",
+        "baris": 2,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "high"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_07.csv",
+        "baris": 8,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/md_02.md",
+        "baris": 6,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      }
+    ]
+  }
+}

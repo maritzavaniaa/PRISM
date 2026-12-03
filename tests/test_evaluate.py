@@ -85,6 +85,31 @@ def test_kesesuaian_level():
     assert ev.kesesuaian_level(LABELS, ev.tingkat_maks(TEMUAN, "low")) == {"n": 2, "sesuai": 1, "rasio": 0.5}
 
 
+@pytest.mark.parametrize(
+    "level, kata, jenis, diharapkan",
+    [
+        ("medium", "", "nik", "medium"),
+        ("medium", "nik", "nik", "high"),  # konteks menaikkan satu tingkat (KF-14)
+        ("medium", "header:ktp", "nik", "high"),  # judul kolom CSV juga konteks
+        ("high", "ktp", "nik", "high"),  # high tidak bisa naik lagi
+        ("low", "nik", "nik", "medium"),
+        ("high", "kk", "nik", "high"),  # kk dan npwp dicatat, tetapi bukan kata konteks PRISM
+        ("medium", "npwp", "nik", "medium"),
+        ("", "nik", "nik", ""),  # tanpa harapan tetap tanpa harapan
+    ],
+)
+def test_tingkat_harapan_akhir_memperhitungkan_konteks(level, kata, jenis, diharapkan):
+    r = {**label("A", 1, jenis, "positif", level), "kata_konteks": kata}
+    assert ev.tingkat_harapan_akhir(r) == diharapkan
+
+
+def test_kesesuaian_level_memakai_tingkat_setelah_konteks():
+    # level_diharapkan = tingkat bukti sebelum konteks. Dengan kata "nik", medium menjadi high.
+    labels = [{**label("A", 1, "nik", "positif", "medium"), "kata_konteks": "nik"}]
+    assert ev.kesesuaian_level(labels, {("A", 1, "nik"): "high"}) == {"n": 1, "sesuai": 1, "rasio": 1.0}
+    assert ev.kesesuaian_level(labels, {("A", 1, "nik"): "medium"}) == {"n": 1, "sesuai": 0, "rasio": 0.0}
+
+
 def test_deteksi_per_kolom():
     labels = [label("A", 1, "nik", "positif", asal="p"), label("A", 2, "nik", "positif", asal="p"), label("A", 3, "nik", "positif", asal="q")]
     h = ev.deteksi_per(labels, {("A", 1, "nik"): "high", ("A", 3, "nik"): "high"}, "asal_sampel", "positif")

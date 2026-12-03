@@ -46,7 +46,8 @@ KOLOM = ["berkas", "baris", "jenis", "label", "level_diharapkan", "asal_sampel",
 # Kata petunjuk per jenis (KF-14), ditulis ulang di sini karena pembuat data tidak mengimpor `prism`.
 KATA_KONTEKS = {
     "nik": {"nik", "ktp"},
-    "hp": {"hp", "telp", "telepon", "wa", "whatsapp", "kontak", "phone", "mobile", "tel", "msisdn"},
+    "hp": {"hp", "telp", "telepon", "wa", "whatsapp", "kontak", "phone", "mobile", "tel", "msisdn",
+           "ponsel", "handphone", "seluler", "selular", "contact"},  # fmt: skip
     "email": {"email", "surel", "mail"},
 }
 # Kata yang membedakan asal sampel tetapi bukan kata konteks PRISM. Dicatat apa adanya di kolom kata_konteks.
@@ -260,6 +261,9 @@ def isi_baris(p: Pembuat, berkas: Berkas, kej) -> None:
     templat = p.r.choice(TEMPLAT[berkas.jenis_berkas][kunci])
     teks = templat.replace("{v}", nilai).replace("{n}", p.nama()).replace("{t}", p.stempel())
     kata = kata_konteks(templat.replace("{v}", " ").replace("{t}", " ").replace("{n}", " "), jenis)
+    if asal == "bulan_salah" and set(kata.split(",")) & KATA_KONTEKS["nik"]:
+        # Keputusan A2 (3 Des. 2026): penulis menyebut angka itu NIK -> data pribadi walau bulannya cacat.
+        label, asal = "positif", "nik_bulan_salah_berkonteks"
     berkas.tulis(teks, (jenis, label, level, asal, kata))
 
 
