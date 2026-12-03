@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "src"))
 TINGKAT = ("low", "medium", "high")
 POLA_16 = re.compile(r"(?<!\d)\d{16}(?!\d)", re.ASCII)
 TAG_BEKU = "v1.0.0"  # tag versi = aturan dibekukan (keputusan pengguna 3 Des. 2026, menggantikan nama `aturan-beku`)
-SPLIT_EKSTERNAL = ("eksternal", "eksternal_terpisah")  # dari convert_eksternal.py
+SPLIT_EKSTERNAL = ("eksternal", "eksternal_terpisah", "indopii")  # dari convert_eksternal.py dan convert_indopii.py
 SPLIT_TERLARANG_SEBELUM_BEKU = ("uji", "semua") + SPLIT_EKSTERNAL
 
 # Kriteria "hasil kurang" (mvp-t5 Langkah 13, disetujui 3 Des. 2026, ditulis sebelum data eksternal dibaca).

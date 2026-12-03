@@ -1,0 +1,984 @@
+{
+  "split": "eksternal",
+  "tanggal": "2026-12-03",
+  "jumlah_berkas": 106,
+  "jumlah_label": 860,
+  "positif": 680,
+  "pengecoh": 180,
+  "waktu_detik": 0.07821541599696502,
+  "per_ambang": {
+    "low": {
+      "semua": {
+        "positif": 680,
+        "pengecoh": 180,
+        "tp": 680,
+        "fn": 0,
+        "fp_pengecoh": 91,
+        "fp_tak_berlabel": 495,
+        "tn": 89,
+        "precision": 0.5371248025276462,
+        "recall": 1.0,
+        "f1": 0.6988694758478932,
+        "fpr": 0.5055555555555555
+      },
+      "nik": {
+        "positif": 225,
+        "pengecoh": 77,
+        "tp": 225,
+        "fn": 0,
+        "fp_pengecoh": 49,
+        "fp_tak_berlabel": 45,
+        "tn": 28,
+        "precision": 0.7053291536050157,
+        "recall": 1.0,
+        "f1": 0.8272058823529412,
+        "fpr": 0.6363636363636364
+      },
+      "hp": {
+        "positif": 242,
+        "pengecoh": 61,
+        "tp": 242,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 210,
+        "tn": 61,
+        "precision": 0.5353982300884956,
+        "recall": 1.0,
+        "f1": 0.6974063400576369,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 213,
+        "pengecoh": 42,
+        "tp": 213,
+        "fn": 0,
+        "fp_pengecoh": 42,
+        "fp_tak_berlabel": 240,
+        "tn": 0,
+        "precision": 0.4303030303030303,
+        "recall": 1.0,
+        "f1": 0.6016949152542374,
+        "fpr": 1.0
+      }
+    },
+    "medium": {
+      "semua": {
+        "positif": 680,
+        "pengecoh": 180,
+        "tp": 665,
+        "fn": 15,
+        "fp_pengecoh": 4,
+        "fp_tak_berlabel": 465,
+        "tn": 176,
+        "precision": 0.5864197530864198,
+        "recall": 0.9779411764705882,
+        "f1": 0.7331863285556781,
+        "fpr": 0.022222222222222223
+      },
+      "nik": {
+        "positif": 225,
+        "pengecoh": 77,
+        "tp": 215,
+        "fn": 10,
+        "fp_pengecoh": 4,
+        "fp_tak_berlabel": 45,
+        "tn": 73,
+        "precision": 0.8143939393939394,
+        "recall": 0.9555555555555556,
+        "f1": 0.8793456032719836,
+        "fpr": 0.05194805194805195
+      },
+      "hp": {
+        "positif": 242,
+        "pengecoh": 61,
+        "tp": 239,
+        "fn": 3,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 210,
+        "tn": 61,
+        "precision": 0.532293986636971,
+        "recall": 0.987603305785124,
+        "f1": 0.691751085383502,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 213,
+        "pengecoh": 42,
+        "tp": 211,
+        "fn": 2,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 210,
+        "tn": 42,
+        "precision": 0.501187648456057,
+        "recall": 0.9906103286384976,
+        "f1": 0.6656151419558359,
+        "fpr": 0.0
+      }
+    },
+    "high": {
+      "semua": {
+        "positif": 680,
+        "pengecoh": 180,
+        "tp": 560,
+        "fn": 120,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 456,
+        "tn": 180,
+        "precision": 0.5511811023622047,
+        "recall": 0.8235294117647058,
+        "f1": 0.660377358490566,
+        "fpr": 0.0
+      },
+      "nik": {
+        "positif": 225,
+        "pengecoh": 77,
+        "tp": 184,
+        "fn": 41,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 36,
+        "tn": 77,
+        "precision": 0.8363636363636363,
+        "recall": 0.8177777777777778,
+        "f1": 0.8269662921348315,
+        "fpr": 0.0
+      },
+      "hp": {
+        "positif": 242,
+        "pengecoh": 61,
+        "tp": 214,
+        "fn": 28,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 210,
+        "tn": 61,
+        "precision": 0.5047169811320755,
+        "recall": 0.8842975206611571,
+        "f1": 0.6426426426426427,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 213,
+        "pengecoh": 42,
+        "tp": 162,
+        "fn": 51,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 210,
+        "tn": 42,
+        "precision": 0.43548387096774194,
+        "recall": 0.7605633802816901,
+        "f1": 0.5538461538461539,
+        "fpr": 0.0
+      }
+    }
+  },
+  "precision_per_tingkat": {
+    "low": {
+      "n": 132,
+      "tp": 15,
+      "fp_pengecoh": 87,
+      "fp_tak_berlabel": 30,
+      "precision": 0.11363636363636363
+    },
+    "medium": {
+      "n": 118,
+      "tp": 105,
+      "fp_pengecoh": 4,
+      "fp_tak_berlabel": 9,
+      "precision": 0.8898305084745762
+    },
+    "high": {
+      "n": 1016,
+      "tp": 560,
+      "fp_pengecoh": 0,
+      "fp_tak_berlabel": 456,
+      "precision": 0.5511811023622047
+    }
+  },
+  "kesesuaian_level": {
+    "n": 0,
+    "sesuai": 0,
+    "rasio": null
+  },
+  "recall_per_jenis_berkas": {
+    "csv": {
+      "n": 142,
+      "terdeteksi": 141,
+      "rasio": 0.9929577464788732
+    },
+    "env": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "go": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "html": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "ini": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "java": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "js": {
+      "n": 6,
+      "terdeteksi": 6,
+      "rasio": 1.0
+    },
+    "json": {
+      "n": 54,
+      "terdeteksi": 54,
+      "rasio": 1.0
+    },
+    "log": {
+      "n": 37,
+      "terdeteksi": 36,
+      "rasio": 0.972972972972973
+    },
+    "md": {
+      "n": 63,
+      "terdeteksi": 57,
+      "rasio": 0.9047619047619048
+    },
+    "py": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "sh": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "sql": {
+      "n": 108,
+      "terdeteksi": 106,
+      "rasio": 0.9814814814814815
+    },
+    "toml": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "ts": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "tsv": {
+      "n": 152,
+      "terdeteksi": 148,
+      "rasio": 0.9736842105263158
+    },
+    "txt": {
+      "n": 34,
+      "terdeteksi": 33,
+      "rasio": 0.9705882352941176
+    },
+    "xml": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "yaml": {
+      "n": 54,
+      "terdeteksi": 54,
+      "rasio": 1.0
+    }
+  },
+  "recall_per_asal_sampel": {
+    "email_csv_campuran": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_dokumentasi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_edge_case": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_export": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_fixture_readme": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_gmail": {
+      "n": 68,
+      "terdeteksi": 68,
+      "rasio": 1.0
+    },
+    "email_hotmail": {
+      "n": 14,
+      "terdeteksi": 14,
+      "rasio": 1.0
+    },
+    "email_icloud": {
+      "n": 30,
+      "terdeteksi": 30,
+      "rasio": 1.0
+    },
+    "email_json_campuran": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_outlook": {
+      "n": 34,
+      "terdeteksi": 32,
+      "rasio": 0.9411764705882353
+    },
+    "email_parser": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_proton": {
+      "n": 23,
+      "terdeteksi": 23,
+      "rasio": 1.0
+    },
+    "email_release": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_validasi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "email_yahoo": {
+      "n": 35,
+      "terdeteksi": 35,
+      "rasio": 1.0
+    },
+    "hp_0_polos": {
+      "n": 2,
+      "terdeteksi": 2,
+      "rasio": 1.0
+    },
+    "hp_62": {
+      "n": 9,
+      "terdeteksi": 9,
+      "rasio": 1.0
+    },
+    "hp_62_polos": {
+      "n": 2,
+      "terdeteksi": 2,
+      "rasio": 1.0
+    },
+    "hp_62_spasi": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    },
+    "hp_awalan_0": {
+      "n": 36,
+      "terdeteksi": 36,
+      "rasio": 1.0
+    },
+    "hp_awalan_62": {
+      "n": 42,
+      "terdeteksi": 42,
+      "rasio": 1.0
+    },
+    "hp_csv_campuran": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_dokumentasi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_edge_case": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_export": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_fixture_readme": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_json": {
+      "n": 15,
+      "terdeteksi": 15,
+      "rasio": 1.0
+    },
+    "hp_json_campuran": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_parser": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_plus62": {
+      "n": 17,
+      "terdeteksi": 17,
+      "rasio": 1.0
+    },
+    "hp_polos": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_release": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_spasi": {
+      "n": 16,
+      "terdeteksi": 16,
+      "rasio": 1.0
+    },
+    "hp_spasi_08": {
+      "n": 5,
+      "terdeteksi": 5,
+      "rasio": 1.0
+    },
+    "hp_sql": {
+      "n": 28,
+      "terdeteksi": 27,
+      "rasio": 0.9642857142857143
+    },
+    "hp_strip": {
+      "n": 20,
+      "terdeteksi": 20,
+      "rasio": 1.0
+    },
+    "hp_tanpa_awalan": {
+      "n": 8,
+      "terdeteksi": 6,
+      "rasio": 0.75
+    },
+    "hp_titik": {
+      "n": 14,
+      "terdeteksi": 14,
+      "rasio": 1.0
+    },
+    "hp_validasi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "hp_yaml": {
+      "n": 15,
+      "terdeteksi": 15,
+      "rasio": 1.0
+    },
+    "nik_chat": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_contoh": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_csv": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_csv_campuran": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_dalam_kalimat": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_dalam_kutip": {
+      "n": 10,
+      "terdeteksi": 10,
+      "rasio": 1.0
+    },
+    "nik_dokumentasi": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_edge_case": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_export": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_fixture_readme": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_formulir": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_inline": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_json": {
+      "n": 18,
+      "terdeteksi": 18,
+      "rasio": 1.0
+    },
+    "nik_json_campuran": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_label": {
+      "n": 17,
+      "terdeteksi": 17,
+      "rasio": 1.0
+    },
+    "nik_menempel": {
+      "n": 2,
+      "terdeteksi": 2,
+      "rasio": 1.0
+    },
+    "nik_parser": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_polos": {
+      "n": 112,
+      "terdeteksi": 109,
+      "rasio": 0.9732142857142857
+    },
+    "nik_release": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nik_sql": {
+      "n": 28,
+      "terdeteksi": 28,
+      "rasio": 1.0
+    },
+    "nik_tanpa_pemisah": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_tertanam": {
+      "n": 5,
+      "terdeteksi": 5,
+      "rasio": 1.0
+    },
+    "nik_tsv": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_validasi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nik_yaml": {
+      "n": 16,
+      "terdeteksi": 16,
+      "rasio": 1.0
+    }
+  },
+  "fp_per_asal_sampel": {
+    "angka_konfigurasi": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "api_key": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "batch_id": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_contoh": {
+      "n": 6,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_docs": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_dokumentasi": {
+      "n": 3,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_kampus": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_kantor": {
+      "n": 6,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_noreply": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_perusahaan": {
+      "n": 6,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_sekolah": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "email_sistem": {
+      "n": 10,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "fax": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "hash": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "hash_hex": {
+      "n": 5,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "hash_sha256": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_export": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_internal": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_referensi": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_sesi": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_transaksi": {
+      "n": 5,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kartu_debit": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kartu_kredit": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kartu_lama": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_area": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_otp": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_pos": {
+      "n": 6,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_promo": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_tiket": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "kode_voucher": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nominal_uang": {
+      "n": 18,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_antrean": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_kartu": {
+      "n": 5,
+      "terdeteksi": 1,
+      "rasio": 0.2
+    },
+    "nomor_port": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_rekening": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_resi": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_seri": {
+      "n": 9,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "nomor_transaksi": {
+      "n": 1,
+      "terdeteksi": 1,
+      "rasio": 1.0
+    },
+    "nomor_versi": {
+      "n": 5,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "ref_transaksi": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "rekening": {
+      "n": 7,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "session_id": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "tanggal": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "telepon_kantor": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "telepon_rumah": {
+      "n": 7,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "timestamp": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "timestamp_ms": {
+      "n": 5,
+      "terdeteksi": 2,
+      "rasio": 0.4
+    },
+    "uuid": {
+      "n": 10,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "uuid_atau_id": {
+      "n": 2,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "versi": {
+      "n": 3,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "versi_semver": {
+      "n": 4,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "virtual_account": {
+      "n": 1,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    }
+  },
+  "baseline_16_digit": {
+    "baseline": {
+      "positif": 225,
+      "pengecoh": 77,
+      "tp": 225,
+      "fn": 0,
+      "fp_pengecoh": 49,
+      "fp_tak_berlabel": 45,
+      "tn": 28,
+      "precision": 0.7053291536050157,
+      "recall": 1.0,
+      "f1": 0.8272058823529412,
+      "fpr": 0.6363636363636364
+    },
+    "prism_medium": {
+      "positif": 225,
+      "pengecoh": 77,
+      "tp": 215,
+      "fn": 10,
+      "fp_pengecoh": 4,
+      "fp_tak_berlabel": 45,
+      "tn": 73,
+      "precision": 0.8143939393939394,
+      "recall": 0.9555555555555556,
+      "f1": 0.8793456032719836,
+      "fpr": 0.05194805194805195
+    }
+  },
+  "stdnum": {
+    "tabel_silang": {
+      "stdnum_valid_prism_terima": 212,
+      "stdnum_valid_prism_tolak": 1,
+      "stdnum_tidak_valid_prism_terima": 0,
+      "stdnum_tidak_valid_prism_tolak": 61
+    },
+    "selisih": [
+      {
+        "berkas": "data/eksternal/gemini_batch3/logs/payment_gateway_debug.log",
+        "baris": 6,
+        "label": "negatif",
+        "asal_sampel": "timestamp_ms",
+        "nilai": "************0444",
+        "stdnum_valid": true,
+        "tingkat_prism": "low"
+      }
+    ]
+  },
+  "kriteria": {
+    "butir": [
+      {
+        "id": "K1",
+        "uraian": "recall NIK valid menurut python-stdnum >= 0,90",
+        "nilai": 1.0,
+        "n": 209,
+        "lolos": true
+      },
+      {
+        "id": "K2",
+        "uraian": "recall HP berawalan (+, 0, 62) >= 0,85",
+        "nilai": 1.0,
+        "n": 233,
+        "lolos": true
+      },
+      {
+        "id": "K3",
+        "uraian": "recall email >= 0,90",
+        "nilai": 0.9906103286384976,
+        "n": 213,
+        "lolos": true
+      },
+      {
+        "id": "K4",
+        "uraian": "precision gabungan >= 0,90",
+        "nilai": 0.5864197530864198,
+        "n": 1134,
+        "lolos": false
+      },
+      {
+        "id": "K5",
+        "uraian": "FPR pengecoh <= 0,15",
+        "nilai": 0.022222222222222223,
+        "n": 180,
+        "lolos": true
+      },
+      {
+        "id": "K6",
+        "uraian": "precision NIK PRISM > baseline \\d{16}",
+        "nilai": 0.8143939393939394,
+        "n": 264,
+        "lolos": true
+      }
+    ],
+    "hasil_kurang": true,
+    "baseline_precision_nik": 0.7053291536050157,
+    "recall_nik_semua": 0.9555555555555556,
+    "recall_hp_tanpa_awalan": 0.6666666666666666
+  }
+}

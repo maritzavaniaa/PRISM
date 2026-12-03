@@ -113,6 +113,7 @@ def test_kesesuaian_level_memakai_tingkat_setelah_konteks():
 def test_label_bawaan_eksternal_di_akar_data_dan_internal_di_repo_prism(tmp_path):
     assert ev.label_bawaan("eksternal", tmp_path) == tmp_path / "ground_truth_eksternal.csv"
     assert ev.label_bawaan("eksternal_terpisah", tmp_path) == tmp_path / "ground_truth_eksternal.csv"
+    assert ev.label_bawaan("indopii", tmp_path) == tmp_path / "ground_truth_eksternal.csv"
     assert ev.label_bawaan("kalibrasi", None) == ROOT / "data" / "labels" / "ground_truth.csv"
     assert ev.label_bawaan("eksternal", None) is None
 
@@ -263,7 +264,7 @@ def test_tag_beku_adalah_versi_v1_0_0():
     assert ev.TAG_BEKU == "v1.0.0"
 
 
-@pytest.mark.parametrize("split", ["uji", "semua", "eksternal", "eksternal_terpisah"])
+@pytest.mark.parametrize("split", ["uji", "semua", "eksternal", "eksternal_terpisah", "indopii"])
 def test_split_uji_ditolak_sebelum_beku_dan_prism_tidak_dijalankan(split, monkeypatch, capsys):
     monkeypatch.setattr(ev, "periksa_beku", lambda: "belum beku")
     monkeypatch.setattr(ev, "jalankan_prism", lambda *a, **k: pytest.fail("PRISM tidak boleh jalan"))
