@@ -1,0 +1,371 @@
+{
+  "split": "kalibrasi",
+  "tanggal": "2026-12-02",
+  "jumlah_berkas": 12,
+  "jumlah_label": 188,
+  "positif": 140,
+  "pengecoh": 48,
+  "waktu_detik": 0.05573754105716944,
+  "per_ambang": {
+    "low": {
+      "semua": {
+        "positif": 140,
+        "pengecoh": 48,
+        "tp": 140,
+        "fn": 0,
+        "fp_pengecoh": 24,
+        "fp_tak_berlabel": 0,
+        "tn": 24,
+        "precision": 0.8536585365853658,
+        "recall": 1.0,
+        "f1": 0.9210526315789475,
+        "fpr": 0.5
+      },
+      "nik": {
+        "positif": 64,
+        "pengecoh": 18,
+        "tp": 64,
+        "fn": 0,
+        "fp_pengecoh": 15,
+        "fp_tak_berlabel": 0,
+        "tn": 3,
+        "precision": 0.810126582278481,
+        "recall": 1.0,
+        "f1": 0.8951048951048951,
+        "fpr": 0.8333333333333334
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 47,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 29,
+        "fn": 0,
+        "fp_pengecoh": 9,
+        "fp_tak_berlabel": 0,
+        "tn": 0,
+        "precision": 0.7631578947368421,
+        "recall": 1.0,
+        "f1": 0.8656716417910448,
+        "fpr": 1.0
+      }
+    },
+    "medium": {
+      "semua": {
+        "positif": 140,
+        "pengecoh": 48,
+        "tp": 138,
+        "fn": 2,
+        "fp_pengecoh": 2,
+        "fp_tak_berlabel": 0,
+        "tn": 46,
+        "precision": 0.9857142857142858,
+        "recall": 0.9857142857142858,
+        "f1": 0.9857142857142858,
+        "fpr": 0.041666666666666664
+      },
+      "nik": {
+        "positif": 64,
+        "pengecoh": 18,
+        "tp": 64,
+        "fn": 0,
+        "fp_pengecoh": 2,
+        "fp_tak_berlabel": 0,
+        "tn": 16,
+        "precision": 0.9696969696969697,
+        "recall": 1.0,
+        "f1": 0.9846153846153847,
+        "fpr": 0.1111111111111111
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 45,
+        "fn": 2,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 0.9574468085106383,
+        "f1": 0.9782608695652174,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 29,
+        "fn": 0,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "high": {
+      "semua": {
+        "positif": 140,
+        "pengecoh": 48,
+        "tp": 102,
+        "fn": 38,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 48,
+        "precision": 1.0,
+        "recall": 0.7285714285714285,
+        "f1": 0.8429752066115702,
+        "fpr": 0.0
+      },
+      "nik": {
+        "positif": 64,
+        "pengecoh": 18,
+        "tp": 60,
+        "fn": 4,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 18,
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1": 0.967741935483871,
+        "fpr": 0.0
+      },
+      "hp": {
+        "positif": 47,
+        "pengecoh": 21,
+        "tp": 27,
+        "fn": 20,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 21,
+        "precision": 1.0,
+        "recall": 0.574468085106383,
+        "f1": 0.7297297297297298,
+        "fpr": 0.0
+      },
+      "email": {
+        "positif": 29,
+        "pengecoh": 9,
+        "tp": 15,
+        "fn": 14,
+        "fp_pengecoh": 0,
+        "fp_tak_berlabel": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.5172413793103449,
+        "f1": 0.6818181818181819,
+        "fpr": 0.0
+      }
+    }
+  },
+  "precision_per_tingkat": {
+    "low": {
+      "n": 24,
+      "tp": 2,
+      "fp_pengecoh": 22,
+      "fp_tak_berlabel": 0,
+      "precision": 0.08333333333333333
+    },
+    "medium": {
+      "n": 38,
+      "tp": 36,
+      "fp_pengecoh": 2,
+      "fp_tak_berlabel": 0,
+      "precision": 0.9473684210526315
+    },
+    "high": {
+      "n": 102,
+      "tp": 102,
+      "fp_pengecoh": 0,
+      "fp_tak_berlabel": 0,
+      "precision": 1.0
+    }
+  },
+  "kesesuaian_level": {
+    "n": 64,
+    "sesuai": 51,
+    "rasio": 0.796875
+  },
+  "recall_per_jenis_berkas": {
+    "csv": {
+      "n": 70,
+      "terdeteksi": 70,
+      "rasio": 1.0
+    },
+    "kode": {
+      "n": 26,
+      "terdeteksi": 25,
+      "rasio": 0.9615384615384616
+    },
+    "log": {
+      "n": 15,
+      "terdeteksi": 15,
+      "rasio": 1.0
+    },
+    "md": {
+      "n": 23,
+      "terdeteksi": 22,
+      "rasio": 0.9565217391304348
+    },
+    "yaml": {
+      "n": 6,
+      "terdeteksi": 6,
+      "rasio": 1.0
+    }
+  },
+  "recall_per_asal_sampel": {
+    "email": {
+      "n": 29,
+      "terdeteksi": 29,
+      "rasio": 1.0
+    },
+    "hp": {
+      "n": 27,
+      "terdeteksi": 27,
+      "rasio": 1.0
+    },
+    "hp_tanpa_awalan": {
+      "n": 20,
+      "terdeteksi": 18,
+      "rasio": 0.9
+    },
+    "kk": {
+      "n": 7,
+      "terdeteksi": 7,
+      "rasio": 1.0
+    },
+    "nik": {
+      "n": 54,
+      "terdeteksi": 54,
+      "rasio": 1.0
+    },
+    "npwp_op": {
+      "n": 3,
+      "terdeteksi": 3,
+      "rasio": 1.0
+    }
+  },
+  "fp_per_asal_sampel": {
+    "acak16": {
+      "n": 8,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "bulan_salah": {
+      "n": 3,
+      "terdeteksi": 2,
+      "rasio": 0.6666666666666666
+    },
+    "email_perusahaan": {
+      "n": 9,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "id_transaksi": {
+      "n": 5,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "rekening": {
+      "n": 7,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "timestamp": {
+      "n": 13,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    },
+    "uuid": {
+      "n": 3,
+      "terdeteksi": 0,
+      "rasio": 0.0
+    }
+  },
+  "baseline_16_digit": {
+    "baseline": {
+      "positif": 64,
+      "pengecoh": 18,
+      "tp": 64,
+      "fn": 0,
+      "fp_pengecoh": 15,
+      "fp_tak_berlabel": 0,
+      "tn": 3,
+      "precision": 0.810126582278481,
+      "recall": 1.0,
+      "f1": 0.8951048951048951,
+      "fpr": 0.8333333333333334
+    },
+    "prism_medium": {
+      "positif": 64,
+      "pengecoh": 18,
+      "tp": 64,
+      "fn": 0,
+      "fp_pengecoh": 2,
+      "fp_tak_berlabel": 0,
+      "tn": 16,
+      "precision": 0.9696969696969697,
+      "recall": 1.0,
+      "f1": 0.9846153846153847,
+      "fpr": 0.1111111111111111
+    }
+  },
+  "stdnum": {
+    "tabel_silang": {
+      "stdnum_valid_prism_terima": 60,
+      "stdnum_valid_prism_tolak": 0,
+      "stdnum_tidak_valid_prism_terima": 4,
+      "stdnum_tidak_valid_prism_tolak": 15
+    },
+    "selisih": [
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_03.csv",
+        "baris": 5,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_07.csv",
+        "baris": 2,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "high"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/csv_07.csv",
+        "baris": 8,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      },
+      {
+        "berkas": "data/synthetic/layanan_publik/md_02.md",
+        "baris": 6,
+        "label": "positif",
+        "asal_sampel": "nik",
+        "nilai": "************0000",
+        "stdnum_valid": false,
+        "tingkat_prism": "medium"
+      }
+    ]
+  }
+}

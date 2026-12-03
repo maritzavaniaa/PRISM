@@ -156,6 +156,16 @@ Berlaku mulai 11 November 2026. Riset sebelumnya (Betterleaks, Presidio, GitHub 
 
 [75] A. Aprilliant, "indonesian-id-card-identification," GitHub repository, 2021. [Online]. Available: https://github.com/audhiaprilliant/indonesian-id-card-identification. Accessed: Nov. 24, 2026.
 
+[76] AIbnuHibban, "IndoPII Mini," Hugging Face model card. [Online]. Available: https://huggingface.co/AIbnuHibban/indopii-mini. Accessed: Dec. 2, 2026.
+
+[77] AIbnuHibban, "IndoPII-Bench," Hugging Face dataset. [Online]. Available: https://huggingface.co/datasets/AIbnuHibban/indopii-bench. Accessed: Dec. 2, 2026.
+
+[78] 0xcynyx, "ner-pii-indonesian-mini," Hugging Face model card. [Online]. Available: https://huggingface.co/0xcynyx/ner-pii-indonesian-mini. Accessed: Dec. 2, 2026.
+
+[79] faizath, "KodeNIK," GitHub repository. [Online]. Available: https://github.com/faizath/KodeNIK. Accessed: Dec. 2, 2026.
+
+[80] korfra, "identika," Packagist. [Online]. Available: https://packagist.org/packages/korfra/identika. Accessed: Dec. 2, 2026.
+
 ## Peta sumber
 
 | No | Bagian riset | Jenis | Dibaca | Catatan |
@@ -235,3 +245,8 @@ Berlaku mulai 11 November 2026. Riset sebelumnya (Betterleaks, Presidio, GitHub 
 | [73] | Pengujian tool lain dan data uji PII Indonesia | Tidak resmi | Tidak dibaca | ⚠️ Hanya muncul di hasil pencarian. Generator NIK (JavaScript). |
 | [74] | Pengujian tool lain dan data uji PII Indonesia | Tidak resmi | Tidak dibaca | ⚠️ Hanya muncul di hasil pencarian. Validator NIK dan NPWP berbasis Rust. |
 | [75] | Pengujian tool lain dan data uji PII Indonesia | Data (repositori) | README, `app.py`, `src/data/validator.py`, `src/utils/helper.py` (seluruhnya), dan tabel kode wilayah (kolom `code`, dibandingkan dengan `kecamatan.csv`). Notebook tidak dibaca | Dibaca lewat GitHub API. Tanpa lisensi (API GitHub: `license` kosong). Commit terakhir 13 Jul. 2021, 14 bintang. README tidak menyebut sumber aturan atau sumber tabel wilayah. Kode tidak dijalankan: logika `checkDOB` ditulis ulang di skrip sendiri untuk diuji |
+| [76] | Pengujian tool lain dan data uji PII Indonesia | Tidak resmi | Halaman kartu model, lewat alat fetch | Apache-2.0 (kode dan bobot). 21 label termasuk NIK, KK, NPWP, PHONE, EMAIL. Data latih sintetis. Klaim skor dibuat penulisnya sendiri. Penulis hanya diketahui dari nama akun. |
+| [77] | Pengujian tool lain dan data uji PII Indonesia | Data | Halaman dataset dan daftar berkas, **sebagian** (±40 dari 72 ribu karakter halaman utama dibaca langsung, sisanya ringkasan alat fetch). Isi folder `data/`, `challenge/`, `eval/` belum dibuka | cc-by-sa-4.0 (berbagi-serupa, perhatikan bila data turunan dibagikan). Label dibuat empat LLM dan satu LLM adjudikator, bukan manusia ("silver data"). Contoh yang terlihat memuat anotasi yang tidak konsisten (NIM tidak dianotasi, ada label NAME yang tidak ada di teks yang tampil). Jumlah span per label belum diketahui. Nilai disebut karangan penulis, tanpa peringatan bisa kebetulan sama dengan data nyata. ⚠️ |
+| [78] | Pengujian tool lain dan data uji PII Indonesia | Tidak resmi | Halaman kartu model, lewat alat fetch | MIT. Model, bukan dataset. Tidak ada data yang bisa diunduh. Label oleh model guru. Tidak berguna sebagai ground truth. |
+| [79] | Pengujian tool lain dan data uji PII Indonesia | Data (repositori) | Halaman PyPI dan halaman repo, lewat alat fetch. Isi folder `test/` tidak dibuka | MIT. Data wilayah dan tes integritas data. Tidak ada fixture NIK berlabel valid atau tidak valid. |
+| [80] | Pengujian tool lain dan data uji PII Indonesia | Tidak resmi | Halaman Packagist dan repo, lewat alat fetch. Isi `tests/` tidak dibuka | MIT. Ada generator NIK. Tidak ada fixture berlabel. ⚠️ URL `github.com/korfra/identika` menampilkan repo `hydrate-id/identika` (fork dari `turahe/number-validator`), penyebabnya belum dipastikan. |

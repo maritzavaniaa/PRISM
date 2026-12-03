@@ -82,6 +82,24 @@ Dibaca 24 Nov 2026: README, `app.py`, `validator.py`, `helper.py`, dan tabel wil
 
 Artinya: dua daftar kode wilayah dari waktu berbeda berselisih sekitar 9–13%. Itu menguatkan batasan di keputusan K-12 (NIK asli dengan kode wilayah lama). Repo ini tidak dipakai sebagai pembanding D3. python-stdnum [69] tetap pilihan utama.
 
+### 3.5 Pembaruan 2 Des. 2026: IndoPII dan repo validator
+
+Pencarian ulang menemukan satu sumber yang belum ada di riset November, dan menutup satu pertanyaan terbuka.
+
+**IndoPII-Bench [77]** (Hugging Face, bukan GitHub; model pendampingnya IndoPII Mini [76]):
+- 21 label, termasuk NIK, KK, NPWP, PHONE, EMAIL. Konfigurasi utama 640 dokumen (test 480 dokumen, 2.591 span) dan 16 genre bahasa Indonesia, ditambah konfigurasi `challenge` (200 pasangan minimal) dan `real` (dari teks nyata, isinya terutama NAME dan ADDRESS). Tiap entitas punya `label`, `start`, `end`, `text` berupa offset karakter, jadi bisa dipetakan ke (berkas, baris, jenis).
+- **Label dibuat LLM** (empat penulis LLM dan satu adjudikator LLM), disebut "silver data". Dua contoh yang terlihat memuat anotasi tidak konsisten, jadi derau label perlu diperkirakan sebelum angkanya dipercaya.
+- Lisensi cc-by-sa-4.0: wajib atribusi, dan data turunan yang dibagikan harus berlisensi sama.
+- Jumlah span per label (NIK, KK, NPWP, HP, email) **belum diketahui**, dan berkas di `data/` belum dibuka.
+- Lebih independen dari aturan PRISM daripada D1 dan D2 (ditulis pihak lain dengan pedoman anotasi sendiri), tetapi bentuk NIK-nya mungkin berpemisah atau tidak mengikuti struktur resmi (temuan serupa pada ai4privacy di 3.3). Hasilnya dilaporkan terpisah: dalam cakupan PRISM (16 digit polos) dan di luar cakupan.
+- Pemakaian yang disarankan: **data uji eksternal (D5), hanya setelah aturan beku**, dijalankan sekali, tidak untuk kalibrasi. Berkas mentah disimpan di luar repo atau tidak di-commit, karena lisensinya.
+
+**Tidak berguna sebagai data uji:** ner-pii-indonesian-mini [78] (model, bukan data; label oleh model guru). KodeNIK [79] dan identika [80] memuat data wilayah dan generator, tetapi tidak memuat fixture NIK berlabel valid atau tidak valid (isi folder tes belum dibuka).
+
+**Soal fork:** IndoPII ada di Hugging Face, bukan GitHub. Untuk dipakai sebagai data uji cukup diunduh, tidak perlu di-fork. Fork GitHub tidak menambah apa-apa pada repo validator di atas.
+
+**Menjawab pertanyaan di bagian 5 (isi daftar wilayah stdnum):** daftar python-stdnum `id/loc` yang terpasang tidak mengenal prefiks `9201`, `9235`, `9263`, `9501`, `9526`, `9601`, `9604`, sementara data PRISM (Kepmendagri 2430/2025 [1]) mengenal provinsi 91 sampai 96. Dalam kalibrasi, 4 selisih stdnum dengan PRISM seluruhnya berasal dari sini (kode provinsi 92, 95, 96), bukan salah logika PRISM. Versi pustaka belum dicatat.
+
 ## 4. Generate repo atau pakai repo publik
 
 | Kriteria | Repo tiruan (generate) | Repo publik |
@@ -103,8 +121,9 @@ Artinya: dua daftar kode wilayah dari waktu berbeda berselisih sekitar 9–13%. 
 
 ## 5. Belum diketahui
 
-- Isi `loc.dat` python-stdnum dibandingkan dengan Kepmendagri 2430/2025 [1]. Bila daftarnya lama, selisih dengan PRISM bisa berasal dari tahun daftar, bukan salah logika.
+- Versi python-stdnum yang terpasang dan perbandingan lengkap seluruh isi `id/loc` dengan [1] (baru diperiksa pada kode yang muncul sebagai selisih, lihat 3.5).
 - Bagaimana label ai4privacy dibuat dan seberapa representatif format Indonesia di seluruh 1,5 juta barisnya.
-- Apakah ada repo publik yang memang memuat NIK sintetis atau uji Indonesia (misalnya tes dari proyek validator [73], [74]). Belum dibaca.
+- Isi berkas tes proyek validator [73], [74], [79], [80] belum dibuka (halaman repo dibaca, folder tes tidak). Dugaan: tidak ada fixture berlabel.
+- Jumlah span NIK, KK, NPWP, HP, email di IndoPII-Bench [77], dan seberapa banyak NIK-nya berbentuk 16 digit polos.
 - Berapa repo publik yang cukup untuk memperkirakan precision. Perlu dasar statistik yang bisa dikutip.
 - Venue SecretBench di MSR 2023 baru dari hasil pencarian [66].

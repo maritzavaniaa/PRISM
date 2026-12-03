@@ -10,7 +10,7 @@ MVP = ROOT / "docs" / "planning" / "mvp-t5.md"
 POLA_BARIS = re.compile(r"^\| (KF-\d+) \|(.*)$", re.M)
 POLA_RUJUKAN = re.compile(r"tests/([\w]+\.py)::(\w+)")
 # KF yang sengaja belum punya tes, beserta alasannya. Setiap tambahan di sini harus punya alasan tertulis.
-DIKECUALIKAN = {"KF-26": "evaluate.py dibuat di langkah 13"}
+DIKECUALIKAN = {}
 
 
 def baca_matriks():
