@@ -28,6 +28,12 @@ data/private/
 scan-report*.json
 scan-report*.txt
 evaluation/results/tmp/
+/hasil-lokal/
+
+# Catatan kerja: disimpan di laptop, tidak dipublikasikan
+/docs/
+/.claude/
+/sample-app/
 
 # Editor dan OS
 .DS_Store

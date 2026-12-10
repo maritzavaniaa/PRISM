@@ -4,6 +4,8 @@ import ast
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 MATRIKS = ROOT / "docs" / "planning" / "matriks-kf-tes.md"
 MVP = ROOT / "docs" / "planning" / "mvp-t5.md"
@@ -11,6 +13,9 @@ POLA_BARIS = re.compile(r"^\| (KF-\d+) \|(.*)$", re.M)
 POLA_RUJUKAN = re.compile(r"tests/([\w]+\.py)::(\w+)")
 # KF yang sengaja belum punya tes, beserta alasannya. Setiap tambahan di sini harus punya alasan tertulis.
 DIKECUALIKAN = {}
+
+# docs/ hanya ada di salinan kerja penyusun (tidak dipublikasikan), jadi di clone publik tes ini dilewati.
+pytestmark = pytest.mark.skipif(not MATRIKS.exists(), reason="docs/ tidak ikut dipublikasikan")
 
 
 def baca_matriks():
