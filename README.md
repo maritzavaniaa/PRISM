@@ -1,6 +1,6 @@
 # PRISM
 
-Pemindai data pribadi (PII) Indonesia di repositori kode. PRISM mencari **NIK**, **nomor HP**, dan **email pribadi**. Bila dipasang di GitHub Actions, job menjadi merah saat ada temuan, sehingga data pribadi bisa dicegah masuk ke cabang utama.
+Pemindai data pribadi (PII) Indonesia di repositori kode. PRISM mencari **NIK**, **nomor HP**, dan **email pribadi**. Mulai v1.1.0 juga mencari kredensial berpola: token GitHub, access key AWS, dan *private key*. Bila dipasang di GitHub Actions, job menjadi merah saat ada temuan, sehingga data pribadi bisa dicegah masuk ke cabang utama.
 
 - Hanya memakai pustaka standar Python. Tidak perlu memasang paket apa pun.
 - Tidak mengirim apa pun lewat internet.
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: maritzavaniaa/PRISM
-          ref: v1.0.0
+          ref: v1.1.0
           path: .prism
       - uses: actions/setup-python@v7
         with:
@@ -80,6 +80,9 @@ Job merah belum otomatis mengunci tombol merge. Untuk menguncinya, buka **Settin
 | NIK | Tepat 16 angka berurutan. Tanggal lahir, kode provinsi, dan kode kecamatan diperiksa. Nomor KK dan NPWP 16 digit ikut terbaca sebagai NIK | Tanggal dan provinsi sah, atau ada kata `NIK`/`KTP` di dekatnya |
 | Nomor HP | Awalan `+62`, `62`, `0`, atau tanpa awalan, dengan atau tanpa spasi, titik, dan strip | Berawalan, berpola 3-4-4, atau ada kata petunjuk seperti `telp` |
 | Email | Alamat email | Hanya domain penyedia pribadi ([daftarnya](src/prism/data/domain-email-pribadi.txt)) |
+| Token GitHub | Awalan `ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, atau `github_pat_` dengan panjang tetap | Selalu `high` (v1.1.0) |
+| Access key AWS | `AKIA` atau `ASIA` diikuti 16 huruf besar/angka | Selalu `high` (v1.1.0) |
+| Private key | Baris `-----BEGIN ... PRIVATE KEY-----` | Selalu `high` (v1.1.0) |
 
 Kata petunjuk dibaca dari teks di sekitar nilai pada baris yang sama dan dari judul kolom CSV/TSV. Nama berkas dan folder juga dipindai.
 
@@ -93,12 +96,13 @@ Yang selalu dilewati: folder `.git`, pintasan (*symlink*), berkas biner, dan ber
 - Nomor HP tanpa awalan dan tanpa kata petunjuk umumnya tidak dilaporkan.
 - Cap waktu 16 angka dan nomor rekening berawalan `08` bisa salah dilaporkan.
 - Berkas di atas 1 MB dan berkas UTF-16 dilewati tanpa membuat job merah.
-- Hanya isi repositori yang diperiksa. Log CI dan kredensial (token, kata sandi) belum dicakup.
+- Hanya isi repositori yang diperiksa. Log CI belum dicakup.
+- Kredensial terbatas pada tiga pola di atas. Kata sandi bebas dan token layanan lain tidak terdeteksi. Deteksi kredensial baru diuji secara fungsional.
 - Riwayat commit tidak dipindai. Data yang sudah pernah ter-push harus dihapus dari riwayat secara terpisah.
 
 ## Hasil pengujian
 
-Diuji pada versi `v1.0.0`, yang aturannya dibekukan sebelum data uji eksternal dibuka. Semua data berisi orang fiktif.
+Angka di bawah hanya untuk NIK, HP, dan email. Diuji pada versi `v1.0.0`, yang aturannya dibekukan sebelum data uji eksternal dibuka. Semua data berisi orang fiktif.
 
 | Data uji | Precision | Recall | Kriteria tidak terpenuhi |
 |---|---|---|---|

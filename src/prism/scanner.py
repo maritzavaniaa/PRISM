@@ -32,6 +32,9 @@ EKSTENSI_BINER = frozenset(
     }
 )
 
+# Penanda kredensial (v1.1.0): baris token sering tidak punya 8 digit, jadi diloloskan lewat awalannya.
+PENANDA_KREDENSIAL = ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "AKIA", "ASIA", "PRIVATE KEY-----")
+
 _DIGIT = "0123456789"  # bukan str.isdigit(): itu juga menerima digit Unicode seperti "²"
 
 
@@ -46,8 +49,8 @@ class ScanResult:
 
 
 def lolos_prefilter(baris: str) -> bool:
-    """KF-06: ≥ 8 karakter digit (walau terpisah spasi, titik, atau strip) atau ada '@'."""
-    if "@" in baris:
+    """KF-06: ≥ 8 karakter digit (walau terpisah spasi, titik, atau strip) atau ada '@' atau penanda kredensial."""
+    if "@" in baris or any(p in baris for p in PENANDA_KREDENSIAL):
         return True
     jumlah = 0
     for ch in baris:

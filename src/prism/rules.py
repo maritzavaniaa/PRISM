@@ -172,5 +172,25 @@ EMAIL = Rule(
     konteks_menaikkan_low=False,
 )
 
+# --- Kredensial berpola (v1.1.0) ---
+# Hanya bentuk dengan awalan dan panjang tetap. Kata sandi bebas tidak dicakup.
+# Awalan khas sudah menjadi bukti kuat, jadi tingkatnya selalu high dan tidak memakai kata konteks.
+# Keaktifan kredensial tidak diperiksa (tidak ada akses jaringan).
+POLA_TOKEN_GITHUB = re.compile(
+    r"(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82})(?![A-Za-z0-9_])",
+    re.ASCII,
+)
+POLA_KUNCI_AWS = re.compile(r"(?<![A-Za-z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])", re.ASCII)
+POLA_PRIVATE_KEY = re.compile(r"-----BEGIN (?:(?:RSA|EC|DSA|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----")
+
+
+def assess_kredensial(nilai: str) -> str:
+    return HIGH
+
+
+TOKEN_GITHUB = Rule(id="github_token", regex=POLA_TOKEN_GITHUB, assess=assess_kredensial)
+KUNCI_AWS = Rule(id="aws_key", regex=POLA_KUNCI_AWS, assess=assess_kredensial)
+PRIVATE_KEY = Rule(id="private_key", regex=POLA_PRIVATE_KEY, assess=assess_kredensial)
+
 # Urutan daftar ini juga dipakai dedup saat tingkat dan panjang sama (KF-16).
-RULES = (NIK, HP, EMAIL)
+RULES = (NIK, HP, EMAIL, TOKEN_GITHUB, KUNCI_AWS, PRIVATE_KEY)

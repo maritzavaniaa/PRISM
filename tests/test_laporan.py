@@ -55,7 +55,7 @@ def test_json_ditulis_dengan_struktur_lengkap(tmp_path, laporan_di):
         assert set(f["match"]) == {"value"}
     assert laporan["scan"]["mode"] == "repo"
     assert laporan["scan"]["findings"] == 4
-    assert laporan["scan"]["findings_by_rule"] == {"nik": 1, "hp": 2, "email": 1}
+    assert laporan["scan"]["findings_by_rule"] == {"nik": 1, "hp": 2, "email": 1, "github_token": 0, "aws_key": 0, "private_key": 0}
     assert laporan["scan"]["suppressed_low"] == 1  # `ref:` tanpa kata konteks
     assert laporan["scan"]["min_level"] == "medium"
     assert f"Laporan JSON: {laporan_di}" in hasil.stdout

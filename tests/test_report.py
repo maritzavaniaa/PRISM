@@ -77,7 +77,7 @@ def test_urutan_temuan_berkas_baris_kolom():
 
 def test_hitung_per_rule_semua_jenis_tercatat():
     t = [temuan("a", 1, 1), temuan("a", 2, 1, "email", "medium", "x@gmail.com")]
-    assert hitung_per_rule(t, RULES) == {"nik": 1, "hp": 0, "email": 1}
+    assert hitung_per_rule(t, RULES) == {"nik": 1, "hp": 0, "email": 1, "github_token": 0, "aws_key": 0, "private_key": 0}
 
 
 @pytest.mark.parametrize(
@@ -113,7 +113,7 @@ def test_buat_json_struktur_dan_urutan_kunci():
     ]
     assert laporan["scan"] == {
         "mode": "repo", "files": 41, "skipped": 7, "lines": 1284, "lines_prefiltered": 90,
-        "findings": 1, "findings_by_rule": {"nik": 1, "hp": 0, "email": 0},
+        "findings": 1, "findings_by_rule": {"nik": 1, "hp": 0, "email": 0, "github_token": 0, "aws_key": 0, "private_key": 0},
         "suppressed_low": 2, "errors": 0, "min_level": "medium",
     }  # fmt: skip
 
